@@ -155,8 +155,31 @@ DESCR={k:{c:v.get(c,'') for c in CAMPOS} for k,v in DES.items() if any(it['mk']=
 for f in ('logo-volt.png','logo-carbono.png','circuito.png'): shutil.copy(os.path.join(A,f),os.path.join(SITE,'img',f))
 from PIL import Image
 ic=Image.new('RGB',(192,192),(16,24,32)); lg=Image.open(os.path.join(A,'logo-volt.png')).convert('RGBA'); lg.thumbnail((160,160)); ic.paste(lg,((192-lg.width)//2,(192-lg.height)//2),lg); ic.save(os.path.join(SITE,'img','icone.png'))
+# banners do topo (fonte/banners.json + fonte/banners/): link "ref:REF", "categoria:Nome", "marca:Nome" ou "novidades"
+def _sem_acento(x): return unicodedata.normalize('NFD',x).encode('ascii','ignore').decode().lower()
+BAN=[]
+BAN_F=os.path.join(AQUI,'banners.json')
+if os.path.exists(BAN_F):
+  os.makedirs(os.path.join(SITE,'banners'),exist_ok=True)
+  for b in json.load(open(BAN_F)):
+    tipo,_,val=b.get('link','').partition(':'); tipo=tipo.strip().lower(); val=val.strip()
+    if tipo=='ref':
+      it=next((i for i in L if val.upper() in [r.upper() for r in i['refs']]),None)
+      if not it: print('BANNER SEM PRODUTO NO SITE:',val,file=sys.stderr); continue
+      link='#p/'+it['pid']
+    elif tipo=='categoria': link='#'+_sem_acento(val)
+    elif tipo=='marca': link='#marca/'+re.sub(r'\s+','-',_sem_acento(val))
+    elif tipo=='novidades': link='#novidades'
+    else: print('BANNER COM LINK INVÁLIDO:',b.get('link'),file=sys.stderr); continue
+    o={'link':link,'alt':b.get('alt','')}
+    for k in ('img','img_cel'):
+      f=os.path.join(AQUI,'banners',b.get(k) or '')
+      if b.get(k) and os.path.isfile(f):
+        shutil.copy(f,os.path.join(SITE,'banners',b[k])); o[k]='banners/'+b[k]+'?v='+str(int(os.path.getmtime(f)))
+    if 'img' in o: BAN.append(o)
+    else: print('BANNER SEM IMAGEM:',b.get('img'),file=sys.stderr)
 html=open(os.path.join(AQUI,'template.html')).read()
-html=html.replace('__DADOS__',json.dumps(L,ensure_ascii=False)).replace('__SALDO__',DATA_SALDO).replace('__HCNOMES__',json.dumps(NOMES,ensure_ascii=False)).replace('__DESCR__',json.dumps(DESCR,ensure_ascii=False))
+html=html.replace('__DADOS__',json.dumps(L,ensure_ascii=False)).replace('__SALDO__',DATA_SALDO).replace('__HCNOMES__',json.dumps(NOMES,ensure_ascii=False)).replace('__DESCR__',json.dumps(DESCR,ensure_ascii=False)).replace('__BANNERS__',json.dumps(BAN,ensure_ascii=False))
 html='<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'+html+'\n</html>\n'
 open(os.path.join(SITE,'index.html'),'w').write(html)
 shutil.copy(os.path.join(AQUI,'pedido.html'),os.path.join(SITE,'pedido.html'))

@@ -223,27 +223,91 @@ body.vendo{overflow:hidden}
 .foto.cinza img.p{padding:0}
 .prod .gal .g.cinza,.prod .min button.cinza,.prod .cores a.cinza,.zoom .ft.cinza{background:#f8f7f2}
 .prod .gal .g.cinza img{padding:0}
+
+/* Cabeçalho (28/11/2026): aviso no topo, logo no centro, menu de categorias e banners */
+.aviso{background:var(--volt);color:var(--carbono);font:600 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.aviso .wrap{height:34px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.avisos{position:relative;width:100%;height:34px;text-align:center}
+.avisos span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(8px);transition:.4s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avisos span.on{opacity:1;transform:none}
+.avisos a{color:inherit}
+.topo-site{background:var(--carbono);color:var(--branco);position:sticky;top:0;z-index:15}
+.barra-topo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}
+.lado{display:flex;align-items:center;gap:4px}.lado.dir{justify-content:flex-end}
+.ico{all:unset;box-sizing:border-box;cursor:pointer;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;color:var(--branco);position:relative}
+.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico:hover,.ico:focus-visible{color:var(--volt);outline:none;background:rgba(255,255,255,.06)}
+.ico .n{position:absolute;top:3px;right:1px;background:var(--volt);color:var(--carbono);font:700 10px/1 var(--mono);border-radius:999px;min-width:17px;padding:3px 4px;text-align:center}
+.menuBtn{display:none}
+.logoLink img.logo{height:38px;width:auto;display:block}
+.menu{border-top:1px solid rgba(255,255,255,.1)}
+.nav1{list-style:none;margin:0;padding:0;display:flex;justify-content:center;gap:4px}
+.nav1>li{position:relative}
+.nav1 a,.nav1 button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;padding:14px 14px;font:600 12.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--branco)}
+.nav1 a:hover,.nav1 button:hover,.nav1 a:focus-visible,.nav1 button:focus-visible,.nav1 .on{color:var(--volt)}
+.nav1 button svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4}
+.sub{list-style:none;margin:0;padding:8px;position:absolute;left:0;top:100%;min-width:220px;background:var(--carbono);border:1px solid rgba(255,255,255,.12);border-radius:0 0 8px 8px;display:none;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.sub a{padding:11px 12px;border-radius:6px;font-size:12px;width:100%}
+.sub a:hover{background:rgba(255,255,255,.06)}
+.nav1>li.aberto .sub{display:block}
+@media (hover:hover) and (min-width:861px){.nav1>li:hover .sub{display:block}}
+.banners{position:relative;background:var(--carbono);overflow:hidden}
+.trilho{display:flex;transition:transform .55s ease;touch-action:pan-y}
+.trilho a{flex:0 0 100%;display:block}
+.trilho img{width:100%;display:block;aspect-ratio:1920/820;object-fit:cover}
+.seta{all:unset;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:999px;background:rgba(16,24,32,.55);color:var(--branco);display:flex;align-items:center;justify-content:center}
+.seta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.seta:hover,.seta:focus-visible{background:var(--volt);color:var(--carbono)}
+.ant{left:14px}.prox{right:14px}
+.pontos{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px}
+.pontos button{all:unset;cursor:pointer;width:9px;height:9px;border-radius:999px;background:rgba(248,247,242,.45)}
+.pontos button[aria-current="true"]{background:var(--volt);width:26px}
+@media (max-width:860px){
+  .menuBtn{display:inline-flex}
+  .barra-topo{height:60px}.logoLink img.logo{height:30px}
+  .lado.dir a.ico{display:none}
+  .menu{display:none;position:fixed;inset:94px 0 0 0;background:var(--carbono);overflow:auto;border-top:1px solid rgba(255,255,255,.1)}
+  .menu.aberto{display:block}
+  .nav1{flex-direction:column;gap:0;padding:8px 0 40px}
+  .nav1 a,.nav1 button{width:100%;padding:17px 4px;font-size:14px;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08)}
+  .sub{position:static;box-shadow:none;border:0;padding:0 0 8px 14px;min-width:0}
+  .sub a{font-size:13px;border-bottom:0;padding:13px 4px}
+  .trilho img{aspect-ratio:4/5}
+  .seta{display:none}
+}
+body.menuAberto{overflow:hidden}
+body.menuAberto #carBtn{display:none}
+@media(max-width:600px){.aviso{font-size:10px;letter-spacing:.06em}.avisos span{white-space:normal;line-height:1.25;padding:0 10px}}
 </style>
 
-<header class="marca">
-  <img class="circ" src="img/circuito.png" alt="">
-  <div class="wrap">
-    <div class="hero-txt">
-      <img class="logo" src="img/logo-volt.png" alt="DYUP">
-      <a class="end" href="https://share.google/nZosb49XEzr8tWvHR" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-        Rua Cambira, 447 · Maringá · PR</a>
-      <p class="chamada">Tudo para o seu<br><em>esporte</em>.</p>
-      <p class="apoio">Tênis, roupas e acessórios disponíveis na loja. Monte seu pedido aqui e envie direto para o nosso WhatsApp.</p>
-      <nav class="links" aria-label="Fale com a DYUP">
-        <a href="https://wa.me/5544991218494" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg>WhatsApp</a>
-        <a href="https://share.google/nZosb49XEzr8tWvHR" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg>Como chegar</a>
-        <a href="https://wa.me/5544991771402" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8 5l8 8M16 5l-8 8M12 15v7"/></svg>Encordoamento</a>
-        <a href="https://www.instagram.com/dyup_official" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>Instagram</a>
-      </nav>
+<div class="aviso" aria-label="Avisos"><div class="wrap"><div class="avisos" id="avisos">
+  <span>Monte seu pedido aqui e envie direto pelo WhatsApp</span>
+  <span><a href="https://share.google/nZosb49XEzr8tWvHR" target="_blank" rel="noopener">Rua Cambira, 447 · Maringá · PR</a></span>
+  <span>Encordoamento de raquetes na loja</span>
+</div></div></div>
+<header class="topo-site" id="topoSite">
+  <div class="wrap barra-topo">
+    <div class="lado">
+      <button type="button" class="ico menuBtn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button type="button" class="ico" id="buscaBtn" aria-label="Buscar produto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+    </div>
+    <a class="logoLink" href="./" aria-label="DYUP, início"><img class="logo" src="img/logo-volt.png" alt="DYUP"></a>
+    <div class="lado dir">
+      <a class="ico" href="https://www.instagram.com/dyup_official" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+      <a class="ico" href="https://wa.me/5544991218494" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7Z"/></svg></a>
+      <button type="button" class="ico sacola" id="carTopo" aria-label="Ver pedido" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.4 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="n" id="carTopoN">0</span></button>
     </div>
   </div>
+  <nav class="menu" id="menu" aria-label="Categorias">
+    <div class="wrap"><ul class="nav1" id="nav1"></ul></div>
+  </nav>
 </header>
+<section class="banners" aria-label="Destaques" id="banners" hidden>
+  <div class="trilho" id="trilho"></div>
+  <button type="button" class="seta ant" id="banAnt" aria-label="Banner anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="seta prox" id="banProx" aria-label="Próximo banner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="pontos" id="pontos"></div>
+</section>
 <section class="cats" aria-labelledby="catsT">
   <div class="wrap">
     <h2 id="catsT">Categorias</h2>
@@ -312,6 +376,7 @@ body.vendo{overflow:hidden}
 
 <script>
 const ITENS = __DADOS__;
+const BANNERS = __BANNERS__;
 // selo "Novidade": 30 dias a partir da entrada do produto no site (ent); some sozinho depois. Cargas iniciais (até 27/10/2026) não contam.
 // fotos no fundo #F8F7F2 (tênis e, desde 28/11, roupas); as da lista ainda têm fundo branco
 const FOTO_BRANCA = new Set(["fotos/FN3307-229.jpg","fotos/FN3355-010.jpg"]);
@@ -357,7 +422,7 @@ const slug = g => g.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(
 $("tiles").innerHTML = GRUPOS.map(g=>{ const n=ITENS.filter(i=>i.grupo===g).length;
   return `<button class="tile" type="button" data-g="${g}" aria-pressed="false" ${n?"":"disabled"}><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[g]}</svg><span><b>${g}</b><small>${n?`${n} ${n>1?"opções":"opção"}`:"Em breve"}</small></span></button>`; }).join("");
 function abreGrupo(g, rolar){
-  st.grupo = g; st.marca = ""; st.cat = ""; st.hc = ""; st.tam = "";
+  st.grupo = g; st.novo = false; st.marca = ""; st.cat = ""; st.hc = ""; st.tam = "";
   document.querySelectorAll(".tile").forEach(t=>t.setAttribute("aria-pressed", t.dataset.g===g));
   $("guia").hidden = g!=="Tênis";
   $("cCat").hidden = g!=="Tênis";
@@ -384,7 +449,7 @@ $("fBusca").addEventListener("input", e=>{st.q=e.target.value.trim().toLowerCase
 
 function render(){
   let L = ITENS.filter(i =>
-    (!st.grupo || i.grupo===st.grupo) && (!st.marca || i.marca===st.marca) && (!st.cat || i.cat===st.cat) && (!st.hc || i.hc.includes(st.hc)) && (!st.tam || i.tam.includes(st.tam)) &&
+    (!st.novo || novo(i)) && (!st.grupo || i.grupo===st.grupo) && (!st.marca || i.marca===st.marca) && (!st.cat || i.cat===st.cat) && (!st.hc || i.hc.includes(st.hc)) && (!st.tam || i.tam.includes(st.tam)) &&
     (!st.q || [i.marca,i.modelo,i.cor,...i.refs].join(" ").toLowerCase().includes(st.q)));
   if(st.ord==="novos"){
     // sem foto vai para o fim; novidades com foto (selo de 30 dias) primeiro; depois corrida; dentro de cada grupo, a marca com entrada mais recente vem antes, e na marca os mais novos primeiro
@@ -594,6 +659,65 @@ function linkZap(){
 $("carNome").addEventListener("input", ()=>{ $("carZap").href = linkZap(); });
 $("carZap").addEventListener("click", e=>{ if(!car.length){ e.preventDefault(); return; } $("carZap").href = linkZap(); });
 pintaCar();
-abreGrupo(GRUPOS.find(g=>"#"+slug(g)===decodeURIComponent(location.hash)) || "", false);
+
+// Cabeçalho: avisos que alternam, menu de categorias, banners
+(function(){
+  const av=[...document.querySelectorAll("#avisos span")]; let ai=0; av[0]&&av[0].classList.add("on");
+  if(av.length>1) setInterval(()=>{ av[ai].classList.remove("on"); ai=(ai+1)%av.length; av[ai].classList.add("on"); }, 4000);
+})();
+const MENU = [
+  {t:"Novidades", h:"#novidades"},
+  {t:"Marcas", sub: uniq(ITENS.map(i=>i.marca).filter(Boolean)).sort().map(m=>({t:m, h:"#marca/"+slug(m).replace(/\s+/g,"-")}))},
+  {t:"Tênis", h:"#tenis"},
+  {t:"Vestuário", sub: ["Camisetas","Regatas","Tops","Bermudas","Saias","Calças","Moletons","Jaquetas"].filter(g=>ITENS.some(i=>i.grupo===g)).map(g=>({t:g, h:"#"+slug(g)}))},
+  {t:"Acessórios", sub: ["Bonés","Meias","Bolsas","Garrafas"].filter(g=>ITENS.some(i=>i.grupo===g)).map(g=>({t:g, h:"#"+slug(g)}))},
+  {t:"Encordoamento", h:"https://wa.me/5544991771402", fora:true}
+];
+const seta = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+$("nav1").innerHTML = MENU.map((m,k)=> m.sub
+  ? `<li><button type="button" aria-expanded="false" data-k="${k}">${m.t}${seta}</button><ul class="sub">${m.sub.map(s=>`<li><a href="${s.h}">${s.t}</a></li>`).join("")}</ul></li>`
+  : `<li><a href="${m.h}"${m.fora?' target="_blank" rel="noopener"':""}>${m.t}</a></li>`).join("");
+function fechaMenu(){ $("menu").classList.remove("aberto"); document.body.classList.remove("menuAberto"); $("menuBtn").setAttribute("aria-expanded","false");
+  document.querySelectorAll(".nav1>li.aberto").forEach(l=>{l.classList.remove("aberto"); l.querySelector("button").setAttribute("aria-expanded","false");}); }
+$("menuBtn").addEventListener("click", ()=>{ const ab=!$("menu").classList.contains("aberto"); fechaMenu(); if(ab){ $("menu").classList.add("aberto"); document.body.classList.add("menuAberto"); $("menuBtn").setAttribute("aria-expanded","true"); } });
+$("nav1").addEventListener("click", e=>{
+  const b=e.target.closest("button[data-k]");
+  if(b){ const li=b.parentElement, ab=!li.classList.contains("aberto"); document.querySelectorAll(".nav1>li.aberto").forEach(l=>{l.classList.remove("aberto");l.querySelector("button").setAttribute("aria-expanded","false")}); if(ab){li.classList.add("aberto"); b.setAttribute("aria-expanded","true");} return; }
+  const a=e.target.closest("a"); if(!a) return;
+  if(a.getAttribute("href").startsWith("#")){ e.preventDefault(); fechaMenu(); vaiPara(a.getAttribute("href"), true); }
+});
+document.addEventListener("click", e=>{ if(!e.target.closest(".nav1")) document.querySelectorAll(".nav1>li.aberto").forEach(l=>{ if(!$("menu").classList.contains("aberto")){l.classList.remove("aberto");l.querySelector("button").setAttribute("aria-expanded","false");} }); });
+$("buscaBtn").addEventListener("click", ()=>{ fechaMenu(); $("fBusca").scrollIntoView({behavior:"smooth", block:"center"}); setTimeout(()=>$("fBusca").focus({preventScroll:true}), 350); });
+$("carTopo").addEventListener("click", ()=>{ $("carBtn").click(); });
+new MutationObserver(()=>{ $("carTopoN").textContent=$("carN").textContent; }).observe($("carN"),{childList:true,characterData:true,subtree:true});
+$("carTopoN").textContent=$("carN").textContent;
+// Links do menu e dos banners: #novidades, #marca/nome, #categoria, #p/produto
+function vaiPara(h, rolar){
+  h = decodeURIComponent(h);
+  if(h.startsWith("#p/")){ location.hash = h; return; }
+  history.replaceState(null,"",h);
+  if(h==="#novidades"){ abreGrupo("", false); st.novo = true; $("secT").textContent="Novidades"; $("verTodos").hidden=false; render(); }
+  else if(h.startsWith("#marca/")){ const m = uniq(ITENS.map(i=>i.marca)).find(x=>slug(x).replace(/\s+/g,"-")===h.slice(7)); abreGrupo("", false); if(m){ st.marca=m; $("fMarca").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.v===m)); $("secT").textContent=m; $("verTodos").hidden=false; render(); } }
+  else { const g = GRUPOS.find(g=>"#"+slug(g)===h) || ""; abreGrupo(g, false); }
+  if(rolar) $("secT").scrollIntoView({behavior:"smooth", block:"start"});
+}
+// Banners: vêm de fonte/banners.json (imagem, imagem do celular e link)
+(function(){
+  const B = BANNERS.filter(b=>b.img && b.link); if(!B.length) return;
+  $("banners").hidden = false;
+  $("trilho").innerHTML = B.map((b,k)=>`<a href="${b.link}" aria-label="${b.alt||"Banner "+(k+1)}"><picture>${b.img_cel?`<source media="(max-width:860px)" srcset="${b.img_cel}">`:""}<img src="${b.img}" alt="${b.alt||""}" ${k?'loading="lazy"':""}></picture></a>`).join("");
+  $("pontos").innerHTML = B.length>1 ? B.map((_,k)=>`<button type="button" aria-label="Banner ${k+1}" data-b="${k}"></button>`).join("") : "";
+  if(B.length<2){ $("banAnt").hidden=$("banProx").hidden=true; }
+  let n=0, timer;
+  const vai = k=>{ n=(k+B.length)%B.length; $("trilho").style.transform=`translateX(${-100*n}%)`; $("pontos").querySelectorAll("button").forEach((p,i)=>p.setAttribute("aria-current", i===n)); };
+  const auto = ()=>{ clearInterval(timer); if(B.length>1) timer=setInterval(()=>vai(n+1), 5500); };
+  $("banAnt").onclick=()=>{vai(n-1);auto()}; $("banProx").onclick=()=>{vai(n+1);auto()};
+  $("pontos").onclick=e=>{const b=e.target.closest("button"); if(b){vai(+b.dataset.b);auto()}};
+  let x0=null; $("trilho").addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+  $("trilho").addEventListener("touchend",e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40){ vai(n+(dx<0?1:-1)); auto(); } x0=null; });
+  $("trilho").addEventListener("click", e=>{ const a=e.target.closest("a"); if(a && a.getAttribute("href").startsWith("#")){ e.preventDefault(); vaiPara(a.getAttribute("href"), true); } });
+  vai(0); auto();
+})();
+if(/^#(novidades|marca\/)/.test(decodeURIComponent(location.hash))) vaiPara(location.hash,false); else abreGrupo(GRUPOS.find(g=>"#"+slug(g)===decodeURIComponent(location.hash)) || "", false);
 rota();
 </script>
