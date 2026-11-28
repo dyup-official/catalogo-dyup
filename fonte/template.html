@@ -232,7 +232,7 @@ body.vendo{overflow:hidden}
 .avisos span.on{opacity:1;transform:none}
 .avisos a{color:inherit}
 .topo-site{background:var(--carbono);color:var(--branco);position:sticky;top:0;z-index:15}
-.barra-topo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}
+.barra-topo{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:8px;height:72px;max-width:none;padding:0 5vw}
 .lado{display:flex;align-items:center;gap:4px}.lado.dir{justify-content:flex-end}
 .ico{all:unset;box-sizing:border-box;cursor:pointer;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;color:var(--branco);position:relative}
 .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -289,7 +289,6 @@ body.menuAberto #carBtn{display:none}
   <div class="wrap barra-topo">
     <div class="lado">
       <button type="button" class="ico menuBtn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <button type="button" class="ico" id="buscaBtn" aria-label="Buscar produto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
     </div>
     <a class="logoLink" href="./" aria-label="DYUP, início"><img class="logo" src="img/logo-volt.png" alt="DYUP"></a>
     <div class="lado dir">
@@ -687,7 +686,6 @@ $("nav1").addEventListener("click", e=>{
   if(a.getAttribute("href").startsWith("#")){ e.preventDefault(); fechaMenu(); vaiPara(a.getAttribute("href"), true); }
 });
 document.addEventListener("click", e=>{ if(!e.target.closest(".nav1")) document.querySelectorAll(".nav1>li.aberto").forEach(l=>{ if(!$("menu").classList.contains("aberto")){l.classList.remove("aberto");l.querySelector("button").setAttribute("aria-expanded","false");} }); });
-$("buscaBtn").addEventListener("click", ()=>{ fechaMenu(); $("fBusca").scrollIntoView({behavior:"smooth", block:"center"}); setTimeout(()=>$("fBusca").focus({preventScroll:true}), 350); });
 $("carTopo").addEventListener("click", ()=>{ $("carBtn").click(); });
 new MutationObserver(()=>{ $("carTopoN").textContent=$("carN").textContent; }).observe($("carN"),{childList:true,characterData:true,subtree:true});
 $("carTopoN").textContent=$("carN").textContent;
