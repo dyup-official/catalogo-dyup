@@ -1,6 +1,11 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 import numpy as np
-SRC='/mnt/user-data/uploads/hearth/a333c727-2e29-4721-b4e1-bd2b9ce7cad3/a333c727-2e29-4721-b4e1-bd2b9ce7cad3.jpg'
+# Banner do topo no estilo foto inteira (aprovado em 28/11/2026).
+# Uso: python3 banner_foto.py FOTO SAIDA_SEM_EXTENSAO "LINHA PEQUENA" "TÍTULO" [y0 y1 do recorte do computador, em fração da altura]
+# Gera SAIDA.jpg (1920x820, computador) e SAIDA-celular.jpg (1080x1350).
+import sys
+SRC=sys.argv[1]; OUT=sys.argv[2]; LINHA=sys.argv[3].upper(); TIT=sys.argv[4].upper()
+FY0=float(sys.argv[5]) if len(sys.argv)>5 else 0.245; FY1=float(sys.argv[6]) if len(sys.argv)>6 else 0.90
 im=ImageOps.exif_transpose(Image.open(SRC)).convert('RGB')
 F='/usr/share/fonts/opentype/inter/'
 def f(w,s): return ImageFont.truetype(F+{'b':'Inter-ExtraBold.otf','m':'Inter-Medium.otf','s':'Inter-SemiBold.otf','bo':'Inter-Bold.otf'}[w],s)
@@ -41,15 +46,15 @@ def texto(img,x,yb,sc):
   t1=f('m',int(22*sc)); t2=f('b',int(76*sc)); bf=f('s',int(20*sc))
   ch=int(56*sc); bw=d.textlength('VER PRODUTO',font=bf)+int(64*sc); y=yb-ch
   d.rectangle((x,y,x+bw,y+ch),fill=BR); d.text((x+int(32*sc),y+int(17*sc)),'VER PRODUTO',font=bf,fill=(0,0,0))
-  y-=int(118*sc); d.text((x,y),'SPEEDGOAT 7',font=t2,fill=BR)
-  y-=int(34*sc); d.text((x,y),'HOKA  ·  PRETO / PRETO',font=t1,fill=BR)
+  y-=int(118*sc); d.text((x,y),TIT,font=t2,fill=BR)
+  y-=int(34*sc); d.text((x,y),LINHA,font=t1,fill=BR)
   return img
 # computador 1920x820 (21:9)
-H=820; y0,y1=1700,6250
+H=820; y0,y1=int(im.height*FY0),int(im.height*FY1)
 base=im.crop((0,y0,im.width,y1)); base=base.resize((round(base.width*H/base.height),H),Image.LANCZOS)
-d=estende(base,1920); d=grad(d,0.45,170); d=texto(d,80,H-72,1.0)
-d.save('/tmp/sg2/banner-speedgoat.jpg',quality=88)
+d=estende(base,1920) if base.width<1920 else base.crop(((base.width-1920)//2,0,(base.width-1920)//2+1920,H)); d=grad(d,0.45,170); d=texto(d,80,H-72,1.0)
+d.save(OUT+'.jpg',quality=88)
 # celular 1080x1350
 W,H=1080,1350; cw=im.width; ch=int(cw*H/W); y=im.height-ch
 c=im.crop((0,y,cw,y+ch)).resize((W,H),Image.LANCZOS); c=grad(c,0.4,180); c=texto(c,64,H-80,1.15)
-c.save('/tmp/sg2/banner-speedgoat-celular.jpg',quality=88)
+c.save(OUT+'-celular.jpg',quality=88)
