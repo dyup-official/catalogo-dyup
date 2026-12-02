@@ -139,7 +139,7 @@ main .wrap{padding-block:20px 48px}
 .foto.tem .ref{color:#6b7178}
 .foto .ref{position:relative;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#9aa1a8}
 .foto .off{z-index:1;position:absolute;left:14px;bottom:14px;font:700 12px/1 var(--mono);letter-spacing:.06em;background:var(--volt);color:var(--carbono);padding:5px 7px;border-radius:3px}
-.precos{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.de{font:500 12px/1 var(--mono);color:var(--muted);text-decoration:line-through}
+.precos{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.parc{font:500 12px/1.2 var(--mono);letter-spacing:.04em;color:var(--muted);text-transform:uppercase}.de{font:500 12px/1 var(--mono);color:var(--muted);text-decoration:line-through}
 .foto .novo{z-index:1;position:absolute;right:14px;top:14px;font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:var(--carbono);color:var(--volt);padding:4px 6px;border-radius:3px}
 .foto .cat{z-index:1;position:absolute;left:14px;top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--volt)}
 .info{padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -380,7 +380,10 @@ const ITENS = __DADOS__;
 const BANNERS = __BANNERS__;
 // descontos do painel (fonte/promocoes.json): "de" = preço cheio; vencido o prazo (ate), volta ao preço cheio sozinho
 (()=>{ const hoje = new Date().toLocaleDateString("sv-SE",{timeZone:"America/Sao_Paulo"}); ITENS.forEach(i=>{ if(i.de && i.ate && hoje > i.ate){ i.preco=i.de; delete i.de; delete i.pct; } }); })();
-const precoH = i => i.de ? `<span class="precos"><s class="de">${brl(i.de)}</s><span class="preco">${brl(i.preco)}</span></span>` : `<span class="preco">${brl(i.preco)}</span>`;
+// parcelamento: parcela mínima de R$ 100 (regra da loja), até PARC_MAX vezes
+const PARC_MAX = 10;
+const parc = v => { const n = Math.min(PARC_MAX, Math.floor(v / 100)); return n >= 2 ? `ou ${n}x de ${brl(Math.round(v / n * 100) / 100)}` : ""; };
+const precoH = i => `<span class="precos">${i.de ? `<s class="de">${brl(i.de)}</s>` : ""}<span class="preco">${brl(i.preco)}</span>${parc(i.preco) ? `<span class="parc">${parc(i.preco)}</span>` : ""}</span>`;
 // selo "Novidade": 30 dias a partir da entrada do produto no site (ent); some sozinho depois. Cargas iniciais (até 27/10/2026) não contam.
 // fotos no fundo #F8F7F2 (tênis e, desde 28/11, roupas); as da lista ainda têm fundo branco
 const FOTO_BRANCA = new Set(["fotos/FN3307-229.jpg","fotos/FN3355-010.jpg"]);
