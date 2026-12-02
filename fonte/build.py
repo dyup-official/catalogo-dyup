@@ -192,8 +192,18 @@ if os.path.exists(BAN_F):
         shutil.copy(f,os.path.join(SITE,'banners',b[k])); o[k]='banners/'+b[k]+'?v='+str(int(os.path.getmtime(f)))
     if 'img' in o: BAN.append(o)
     else: print('BANNER SEM IMAGEM:',b.get('img'),file=sys.stderr)
+# layout do site (fonte/layout.json, editado pela página Layout do painel); o que faltar usa o padrão abaixo
+LAY={"avisos":[{"texto":"Monte seu pedido aqui e envie direto pelo WhatsApp","link":""},{"texto":"Rua Cambira, 447 · Maringá · PR","link":"https://share.google/nZosb49XEzr8tWvHR"},{"texto":"Encordoamento de raquetes na loja","link":""}],
+  "whatsapp":"5544991218494","whatsapp_encordoamento":"5544991771402","instagram":"dyup_official",
+  "rodape":"Só tamanhos disponíveis · preços sujeitos a alteração",
+  "menu":[{"id":k,"mostrar":True} for k in ("novidades","marcas","tenis","vestuario","acessorios","encordoamento")],
+  "categorias":["Tênis","Camisetas","Bermudas","Calças","Moletons","Jaquetas","Regatas","Bonés","Bolsas","Tops","Garrafas","Meias"]}
+LAY_F=os.path.join(AQUI,'layout.json')
+if os.path.exists(LAY_F): LAY.update({k:v for k,v in json.load(open(LAY_F)).items() if k in LAY})
+import html as _h
+AVISOS_H='\n'.join('  <span>'+(f'<a href="{_h.escape(a["link"])}" target="_blank" rel="noopener">{_h.escape(a["texto"])}</a>' if a.get('link','').startswith('https://') else _h.escape(a.get('texto','')))+'</span>' for a in LAY['avisos'] if a.get('texto','').strip())
 html=open(os.path.join(AQUI,'template.html')).read()
-html=html.replace('__DADOS__',json.dumps(L,ensure_ascii=False)).replace('__SALDO__',DATA_SALDO).replace('__HCNOMES__',json.dumps(NOMES,ensure_ascii=False)).replace('__DESCR__',json.dumps(DESCR,ensure_ascii=False)).replace('__BANNERS__',json.dumps(BAN,ensure_ascii=False))
+html=html.replace('__DADOS__',json.dumps(L,ensure_ascii=False)).replace('__SALDO__',DATA_SALDO).replace('__HCNOMES__',json.dumps(NOMES,ensure_ascii=False)).replace('__DESCR__',json.dumps(DESCR,ensure_ascii=False)).replace('__BANNERS__',json.dumps(BAN,ensure_ascii=False)).replace('__LAYOUT__',json.dumps(LAY,ensure_ascii=False).replace('<','\\u003c')).replace('__AVISOS__',AVISOS_H).replace('__ZAP__',re.sub(r'\D','',LAY['whatsapp'])).replace('__INSTA__',_h.escape(LAY['instagram'].lstrip('@'))).replace('__RODAPE__',_h.escape(LAY['rodape']))
 html='<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'+html+'\n</html>\n'
 open(os.path.join(SITE,'index.html'),'w').write(html)
 shutil.copy(os.path.join(AQUI,'pedido.html'),os.path.join(SITE,'pedido.html'))
