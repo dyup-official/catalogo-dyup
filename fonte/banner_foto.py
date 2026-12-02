@@ -3,7 +3,8 @@ import numpy as np
 # Banner do topo no estilo foto inteira (aprovado em 28/11/2026).
 # Uso: python3 banner_foto.py FOTO SAIDA_SEM_EXTENSAO "LINHA PEQUENA" "TÍTULO" [y0 y1 do recorte do computador, em fração da altura]
 # Gera SAIDA.jpg (1920x820, computador) e SAIDA-celular.jpg (1080x1350).
-import sys
+import sys, os
+BOTAO=os.environ.get('BOTAO','VER PRODUTO').upper()
 SRC=sys.argv[1]; OUT=sys.argv[2]; LINHA=sys.argv[3].upper(); TIT=sys.argv[4].upper()
 FY0=float(sys.argv[5]) if len(sys.argv)>5 else 0.245; FY1=float(sys.argv[6]) if len(sys.argv)>6 else 0.90
 im=ImageOps.exif_transpose(Image.open(SRC)).convert('RGB')
@@ -44,8 +45,8 @@ def grad(img,frac,alpha):
 def texto(img,x,yb,sc):
   d=ImageDraw.Draw(img)
   t1=f('m',int(22*sc)); t2=f('b',int(76*sc)); bf=f('s',int(20*sc))
-  ch=int(56*sc); bw=d.textlength('VER PRODUTO',font=bf)+int(64*sc); y=yb-ch
-  d.rectangle((x,y,x+bw,y+ch),fill=BR); d.text((x+int(32*sc),y+int(17*sc)),'VER PRODUTO',font=bf,fill=(0,0,0))
+  ch=int(56*sc); bw=d.textlength(BOTAO,font=bf)+int(64*sc); y=yb-ch
+  d.rectangle((x,y,x+bw,y+ch),fill=BR); d.text((x+int(32*sc),y+int(17*sc)),BOTAO,font=bf,fill=(0,0,0))
   y-=int(118*sc); d.text((x,y),TIT,font=t2,fill=BR)
   y-=int(34*sc); d.text((x,y),LINHA,font=t1,fill=BR)
   return img

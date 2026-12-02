@@ -171,7 +171,7 @@ if os.path.exists(BAN_F):
     elif tipo=='marca': link='#marca/'+re.sub(r'\s+','-',_sem_acento(val))
     elif tipo=='novidades': link='#novidades'
     else: print('BANNER COM LINK INVÁLIDO:',b.get('link'),file=sys.stderr); continue
-    o={'link':link,'alt':b.get('alt','')}
+    o={'link':link,'alt':b.get('alt',''),'arq':b.get('img','')}
     for k in ('img','img_cel'):
       f=os.path.join(AQUI,'banners',b.get(k) or '')
       if b.get(k) and os.path.isfile(f):
