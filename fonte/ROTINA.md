@@ -87,3 +87,15 @@ publish_files do arquivo como index.html no slug 02f6af4d (base_version do get_a
 - Página "Layout" do painel (com os Banners dentro). Doc `layout/atual` (avisos [{texto, link}], whatsapp, whatsapp_encordoamento, instagram, rodape, menu [{id, mostrar}], categorias [ordem], pendente). Botão "Publicar layout" acorda o Claude e grava status/layout {estado:"pedido"}.
 - Ao publicar: status/layout = processando; gravar `fonte/layout.json` com esses campos (sem pendente/editado_em); build (o build valida e usa o padrão para o que faltar), conferir no navegador (faixa, menu, blocos, links), push; doc: pendente:false, publicado_em; status/layout = pronto; remontar o painel.
 - Desde 02/12/2026 o relatório do Linx vem com Cód.Barras, CST e NCM; parse.py acha as colunas pelo cabeçalho (aceita o formato antigo). Com `EAN_OUT=/mnt/project-files/catalogo/mercado-livre/eans.json` ele grava ref, tamanho, EAN e NCM (para o Mercado Livre; nunca no site).
+
+## Mercado Livre (página do painel, botão "Gerar planilha")
+O comentário "Gerar planilha do Mercado Livre…" chega quando a pessoa toca no botão. Passos:
+1. `status/ml` → `{estado:"processando"}`.
+2. Ler do db do painel a coleção `ml` (`{REF:{incluir, genero}}`) e o doc `mlconfig/atual` (`markup, tipo, reserva, retirada`) e gravar em escolhas.json: `{"config":{...},"itens":{REF:{incluir,genero}}}`.
+3. Planilha modelo: a mais nova `Anunciar-*.xlsx` da pasta do PC `Estoque-Catalogo DYUP\Mercado Livre` (listar com recursive:true e fazer stage). O modelo do ML vence (a aba "extra info" tem a data); se venceu, pedir para baixar outro.
+4. raw.json: `parse.py` na planilha mais nova da pasta ESTOQUE LINX (com `EAN_OUT=/mnt/project-files/catalogo/mercado-livre/eans.json`).
+5. `python3 /mnt/project-files/catalogo/mercado-livre/preenche_ml.py <modelo.xlsx> raw.json <repo> /mnt/project-files/catalogo/mercado-livre/Anunciar-DYUP-tenis.xlsx escolhas.json`
+6. Gravar no PC com device_commit_files em `...\Mercado Livre\Anunciar-DYUP-tenis.xlsx`.
+7. `status/ml` → `{estado:"pronto", texto:"N anúncios com X tamanhos e Y pares. Arquivo Anunciar-DYUP-tenis.xlsx na pasta Mercado Livre."}`; o que ficou de fora (resumo.json → fora) vai no texto e na resposta.
+Toda atualização do catálogo também roda `python3 mercado-livre/mlbase.py <repo> raw.json mercado-livre/ml-info.json` antes do monta.py, para a lista da página ficar com o estoque do dia.
+Regras: gênero pela referência (Asics 1011=masc, 1012=fem; NB M/W); se não der, pela numeração em estoque (39 para cima masculino, abaixo de 39 feminino, regra da loja 02/12/2026); tamanhos dos dois lados ou infantil = a pessoa escolhe no painel. EAN só com dígito verificador válido. Preço = preço cheio do site + acréscimo % (arredonda para ,90). Frete grátis sempre (obrigatório acima de R$ 79). Por enquanto só a aba Tênis.
