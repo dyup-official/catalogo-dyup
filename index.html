@@ -386,7 +386,7 @@ const BANNERS = [{"link": "#p/hoka-speedgoat-7-preto-preto", "alt": "HOKA Speedg
 const FOTO_BRANCA = new Set(["fotos/FN3307-229.jpg","fotos/FN3355-010.jpg"]);
 const cz = i => !!i.foto && (i.grupo==="Tênis" || !FOTO_BRANCA.has(i.foto));
 const NOVO_DIAS = 30, NOVO_DESDE = "2026-10-28";
-const novo = i => !!i.foto && i.ent >= NOVO_DESDE && (Date.now() - new Date(i.ent+"T00:00:00-03:00")) / 864e5 < NOVO_DIAS;
+const novo = i => i.nov===1 || i.nov!==0 && !!i.foto && i.ent >= NOVO_DESDE && (Date.now() - new Date(i.ent+"T00:00:00-03:00")) / 864e5 < NOVO_DIAS;
 const CIRC = "img/circuito.png";
 const brl = v => "R$ " + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d),)/g, ".");
 const tc = s => s.toLowerCase().replace(/(^|[\s/-])(\p{L})/gu, (m,a,b)=>a+b.toUpperCase());
@@ -459,7 +459,7 @@ function render(){
     // sem foto vai para o fim; novidades com foto (selo de 30 dias) primeiro; depois corrida; dentro de cada grupo, a marca com entrada mais recente vem antes, e na marca os mais novos primeiro
     const grupo=p=>p.cat==="Corrida"?0:1, ult={};
     L.forEach(p=>{const k=grupo(p)+"|"+p.marca; if(!ult[k]||p.ent>ult[k]) ult[k]=p.ent});
-    L.sort((a,b)=>(!!b.foto-!!a.foto) || (novo(b)-novo(a)) || grupo(a)-grupo(b) || ult[grupo(b)+"|"+b.marca].localeCompare(ult[grupo(a)+"|"+a.marca]) || (a.marca===b.marca?0:(a.marca<b.marca?-1:1)) || b.ent.localeCompare(a.ent));
+    L.sort((a,b)=>(!!b.foto-!!a.foto) || (!!b.dest-!!a.dest) || (novo(b)-novo(a)) || grupo(a)-grupo(b) || ult[grupo(b)+"|"+b.marca].localeCompare(ult[grupo(a)+"|"+a.marca]) || (a.marca===b.marca?0:(a.marca<b.marca?-1:1)) || b.ent.localeCompare(a.ent));
   }
   else if(st.ord==="menor") L.sort((a,b)=>a.preco-b.preco);
   else if(st.ord==="maior") L.sort((a,b)=>b.preco-a.preco);

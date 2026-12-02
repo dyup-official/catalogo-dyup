@@ -52,8 +52,8 @@ MOD=[ # (marca, prefixo na descrição, nome, categoria)
 ("NEW BALANCE","FRESH FOAM ELLIPSE","Fresh Foam Ellipse","Corrida"),
 ]
 AQUI=os.path.dirname(os.path.abspath(__file__))
-EXC=set(l.strip() for f in (os.environ.get('EXCLUIR',os.path.join(AQUI,'excluir.txt')),os.path.join(AQUI,'excluir-revisao.txt')) if os.path.exists(f)
-        for l in open(f) if l.strip() and not l.startswith('#'))  # excluir.txt fixo + o que a planilha de revisão marcou
+EXC=set(l.split('#')[0].strip() for f in (os.environ.get('EXCLUIR',os.path.join(AQUI,'excluir.txt')),os.path.join(AQUI,'excluir-revisao.txt'),os.path.join(AQUI,'ocultar.txt')) if os.path.exists(f)
+        for l in open(f) if l.split('#')[0].strip())  # excluir.txt fixo + o que a planilha de revisão marcou
 import unicodedata
 def slugify(s): return re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFD',s).encode('ascii','ignore').decode().lower()).strip('-')
 def emb(f,ref):  # foto leve para o site: 640 px, JPEG 82, em fotos/REF.jpg
@@ -147,6 +147,12 @@ for it in L:
   p=slugify(' '.join(x for x in (it['marca'],it['modelo'],it['cor']) if x))
   if p in usados: p=p+'-'+slugify(it['refs'][0])
   usados.add(p); it['pid']=p
+# ajustes do painel de produtos (fonte/produtos.json): {pid: {"destaque": true, "novidade": "sempre"|"nunca"}}
+PR_F=os.path.join(AQUI,'produtos.json'); PR=json.load(open(PR_F)) if os.path.exists(PR_F) else {}
+for it in L:
+  a=PR.get(it['pid'],{})
+  if a.get('destaque'): it['dest']=1
+  if a.get('novidade') in ('sempre','nunca'): it['nov']=1 if a['novidade']=='sempre' else 0
 # descrições aprovadas (fonte/descricoes.json), por marca e modelo; só entram as dos modelos que estão no site
 DES_F=os.environ.get('DESCRICOES',os.path.join(AQUI,'descricoes.json'))
 DES=json.load(open(DES_F)) if os.path.exists(DES_F) else {}
