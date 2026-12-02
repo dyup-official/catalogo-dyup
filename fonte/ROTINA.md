@@ -82,3 +82,7 @@ publish_files do arquivo como index.html no slug 02f6af4d (base_version do get_a
 - Ao publicar: status/descontos = processando; montar `fonte/promocoes.json` {pid: {pct, ate}} com os docs sem remover (docs com remover → apagar o doc); build (o build grava "de", "pct", "ate" e o preço com desconto; o site volta ao preço cheio sozinho depois de "ate"), conferir, push; docs: pendente:false, publicado_em; status/descontos = pronto; remontar o painel.
 - Preço com desconto exato em centavos (aprovado 02/12/2026).
 - Parcelamento no site (02/12/2026): parcela mínima R$ 100, até 10x sem juros, sobre o preço final (com desconto). Abaixo de R$ 200 não mostra. Ajuste em PARC_MAX / parc() no template.html.
+
+## Layout pelo painel (desde 02/12/2026)
+- Página "Layout" do painel (com os Banners dentro). Doc `layout/atual` (avisos [{texto, link}], whatsapp, whatsapp_encordoamento, instagram, rodape, menu [{id, mostrar}], categorias [ordem], pendente). Botão "Publicar layout" acorda o Claude e grava status/layout {estado:"pedido"}.
+- Ao publicar: status/layout = processando; gravar `fonte/layout.json` com esses campos (sem pendente/editado_em); build (o build valida e usa o padrão para o que faltar), conferir no navegador (faixa, menu, blocos, links), push; doc: pendente:false, publicado_em; status/layout = pronto; remontar o painel.
