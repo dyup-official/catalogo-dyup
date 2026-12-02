@@ -3,6 +3,7 @@ import json,base64,re,sys,glob,os,shutil
 SITE=os.environ.get('SITE','site')
 os.makedirs(os.path.join(SITE,'fotos','grande'),exist_ok=True); os.makedirs(os.path.join(SITE,'img'),exist_ok=True)
 from hc import HC,NOMES
+CORES=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"cores.json"))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),"cores.json")) else {}
 A=os.path.dirname(glob.glob('/root/.claude/skills/**/dyup-posts/assets/logo-volt.png',recursive=True)[0])
 raw=json.load(open('raw.json'))
 DATA_SALDO=sys.argv[1]
@@ -99,6 +100,8 @@ for g in raw:
   if not hit: falhas.append(d);continue
   cor=resto[len(hit[0]):].strip(' -/')
   cor=re.sub(r'\s*/\s*',' / ',cor).replace('ESCU RO','ESCURO')
+  # cor informada pela loja quando o Linx não traz (fonte/cores.json {ref: cor})
+  if not cor: cor=CORES.get(g['ref'],'')
   # HOKA Cielo vem com uma referência por tamanho: junta no mesmo item
   ref=g['ref']; key=(marca,hit[1],cor,g['preco'])
   it=itens.setdefault(key,{"grupo":"Tênis","marca":marca,"modelo":hit[1],"cat":hit[2],"cor":cor or "",
