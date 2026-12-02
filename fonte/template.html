@@ -138,6 +138,8 @@ main .wrap{padding-block:20px 48px}
 .foto.tem .cat{color:var(--carbono);background:var(--volt);padding:4px 6px;border-radius:3px}
 .foto.tem .ref{color:#6b7178}
 .foto .ref{position:relative;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#9aa1a8}
+.foto .off{z-index:1;position:absolute;left:14px;bottom:14px;font:700 12px/1 var(--mono);letter-spacing:.06em;background:var(--volt);color:var(--carbono);padding:5px 7px;border-radius:3px}
+.precos{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.de{font:500 12px/1 var(--mono);color:var(--muted);text-decoration:line-through}
 .foto .novo{z-index:1;position:absolute;right:14px;top:14px;font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:var(--carbono);color:var(--volt);padding:4px 6px;border-radius:3px}
 .foto .cat{z-index:1;position:absolute;left:14px;top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--volt)}
 .info{padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -376,6 +378,9 @@ body.menuAberto #carBtn{display:none}
 <script>
 const ITENS = __DADOS__;
 const BANNERS = __BANNERS__;
+// descontos do painel (fonte/promocoes.json): "de" = preço cheio; vencido o prazo (ate), volta ao preço cheio sozinho
+(()=>{ const hoje = new Date().toLocaleDateString("sv-SE",{timeZone:"America/Sao_Paulo"}); ITENS.forEach(i=>{ if(i.de && i.ate && hoje > i.ate){ i.preco=i.de; delete i.de; delete i.pct; } }); })();
+const precoH = i => i.de ? `<span class="precos"><s class="de">${brl(i.de)}</s><span class="preco">${brl(i.preco)}</span></span>` : `<span class="preco">${brl(i.preco)}</span>`;
 // selo "Novidade": 30 dias a partir da entrada do produto no site (ent); some sozinho depois. Cargas iniciais (até 27/10/2026) não contam.
 // fotos no fundo #F8F7F2 (tênis e, desde 28/11, roupas); as da lista ainda têm fundo branco
 const FOTO_BRANCA = new Set(["fotos/FN3307-229.jpg","fotos/FN3355-010.jpg"]);
@@ -464,7 +469,7 @@ function render(){
       <div class="foto${i.foto?" tem":""}${cz(i)?" cinza":""}" data-prod="${i.id}" role="button" tabindex="0" aria-label="Ver ${i.marca} ${i.modelo}">
         ${i.foto?`<img class="p" src="${i.foto}" alt="${i.marca} ${i.modelo} ${i.cor}" loading="lazy">`:`<img class="c" src="${CIRC}" alt="">`}
         <span class="cat">${i.grupo==="Tênis"?i.cat:i.grupo}</span>
-        ${novo(i)?`<span class="novo">Novidade</span>`:""}
+        ${novo(i)?`<span class="novo">Novidade</span>`:""}${i.de?`<span class="off">-${i.pct}%</span>`:""}
         ${i.foto?`<span class="lupa" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></span>`:""}
       </div>
       <div class="info">
@@ -480,7 +485,7 @@ function render(){
           <div class="rot">Tamanhos</div>
           <div class="tams" data-id="${i.id}">${i.tam.map(t=>`<button type="button" data-t="${t}" aria-pressed="${sel[i.id]===t}" class="${t===st.tam?"on":""}">${t}</button>`).join("")}</div>
         </div>
-        <div class="rodape"><span class="preco">${brl(i.preco)}</span><button class="add" type="button" data-id="${i.id}" ${sel[i.id]?"":"disabled"}>Adicionar</button></div>
+        <div class="rodape">${precoH(i)}<button class="add" type="button" data-id="${i.id}" ${sel[i.id]?"":"disabled"}>Adicionar</button></div>
         ${sel[i.id]?"":`<div class="dica">Escolha o tamanho para adicionar</div>`}
       </div>
     </article>`).join("") : `<div class="vazio">Nenhum produto com esses filtros.</div>`;
@@ -557,7 +562,7 @@ function pintaProd(){
       ${cores.length>1 ? `<div class="bloco"><div class="rot">Cores disponíveis</div><div class="cores">${cores.map(x=>`<a class="${cz(x)?"cinza":""}" href="#p/${x.pid}" data-c="${x.id}" aria-current="${x===i}" title="${x.cor}">${x.foto?`<img src="${x.foto}" alt="${x.cor}">`:x.cor}</a>`).join("")}</div></div>` : ""}
       <div class="bloco"><div class="rot">Tamanhos</div>
         <div class="tams" id="prodTam">${i.tam.map(t=>`<button type="button" data-t="${t}" aria-pressed="${sel[i.id]===t}">${t}</button>`).join("")}</div></div>
-      <div class="lin"><span class="preco">${brl(i.preco)}</span><button class="add" type="button" id="prodAdd" ${sel[i.id]?"":"disabled"}>Adicionar ao pedido</button></div>
+      <div class="lin">${precoH(i)}<button class="add" type="button" id="prodAdd" ${sel[i.id]?"":"disabled"}>Adicionar ao pedido</button></div>
       ${sel[i.id]?"":`<div class="dica" style="margin-top:8px">Escolha o tamanho para adicionar</div>`}
       ${i.hc.length?`<div class="bloco"><div class="rot">Bom para</div><div class="hc" style="margin-top:8px">${i.hc.map(k=>`<span>${HCN[k]}</span>`).join("")}</div></div>`:""}
       ${d ? `<div class="bloco"><div class="rot">Descrição</div><p class="desc">${d.descricao}</p>
