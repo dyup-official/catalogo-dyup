@@ -13,6 +13,17 @@ def grupo(d):
     m=re.match(r'^('+rx+r')\b\s*',sem_acento(d))
     if m: return nome,m.end()
   return None,0
+# colunas pelo cabeçalho (desde 02/12/2026 o Linx exporta também Cód.Barras, CST e NCM); sem cabeçalho, usa o formato antigo
+C={'ref':2,'saldo':5,'preco':6,'ean':None,'ncm':None}
+for x in t:
+  for r in [list(x.columns)]+x.values.tolist():
+    h=[(v[0] if isinstance(v,tuple) else str(v)).strip() for v in r]
+    if 'Saldo' in h and any(v.startswith('Refer') for v in h):
+      C={'ref':next(i for i,v in enumerate(h) if v.startswith('Refer')),'saldo':h.index('Saldo'),'preco':next(i for i,v in enumerate(h) if v.startswith('Preço de Venda')),
+         'ean':next((i for i,v in enumerate(h) if 'Barras' in v),None),'ncm':h.index('NCM') if 'NCM' in h else None}
+      break
+  else: continue
+  break
 rows=[]
 for x in t[1:]:
   for r in x.values.tolist():
@@ -24,7 +35,7 @@ def preco(s):
   s=s.strip()
   if ',' in s: return float(s.replace('.','').replace(',','.'))
   return float(s)/100
-out={}
+out={};EAN=[]
 for r in rows:
   d=re.sub(r'\s+',' ',r[1]).strip()
   gr,n=grupo(d)
@@ -32,10 +43,14 @@ for r in rows:
   m=re.match(r'^(.*?)\s+'+TAM+r'$',d)
   base,tam=(m.group(1),m.group(2)) if m else (d,'Único')
   if tam.upper() in ('U','UN','UNICO','ÚNICO'): tam='Único'
-  ref=r[2].strip()
+  ref=r[C['ref']].strip()
   if ref.endswith('.0'): ref=ref[:-2]
   if ref.lower()=='nan': ref=''
   # roupas: a mesma ref do Linx pode ter várias cores, então a chave é ref + descrição
-  g=out.setdefault(ref if gr=='Tênis' else (ref,base),{"ref":ref,"grupo":gr,"desc":base[n:].strip(),"tam":{},"preco":preco(r[6])})
-  g["tam"][tam]=g["tam"].get(tam,0)+int(float(r[5]))
+  g=out.setdefault(ref if gr=='Tênis' else (ref,base),{"ref":ref,"grupo":gr,"desc":base[n:].strip(),"tam":{},"preco":preco(r[C['preco']])})
+  g["tam"][tam]=g["tam"].get(tam,0)+int(float(r[C['saldo']]))
+  if C['ean'] is not None and r[C['ean']].strip() not in ('','nan'):
+    EAN.append({'ref':ref,'tam':tam,'ean':r[C['ean']].strip().removesuffix('.0'),'ncm':(r[C['ncm']].strip().removesuffix('.0') if C['ncm'] is not None else ''),'desc':d})
 print(json.dumps(list(out.values()),ensure_ascii=False))
+import os
+if os.environ.get('EAN_OUT') and EAN: json.dump(EAN,open(os.environ['EAN_OUT'],'w'),ensure_ascii=False,indent=0)
