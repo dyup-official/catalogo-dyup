@@ -1,4 +1,14 @@
 [
-  {"img": "banner-adidas-confeccao.jpg", "img_cel": "banner-adidas-confeccao-celular.jpg", "link": "marca:ADIDAS", "alt": "ADIDAS CONFECÇÃO · NOVA COLEÇÃO"},
-  {"img": "banner-speedgoat.jpg", "img_cel": "banner-speedgoat-celular.jpg", "link": "ref:1171928BCKT", "alt": "HOKA Speedgoat 7 Preto / Preto"}
+ {
+  "img": "banner-adidas-confeccao.jpg",
+  "img_cel": "banner-adidas-confeccao-celular.jpg",
+  "link": "marca:ADIDAS",
+  "alt": "NOVA COLEÇÃO · ADIDAS"
+ },
+ {
+  "img": "banner-speedgoat.jpg",
+  "img_cel": "banner-speedgoat-celular.jpg",
+  "link": "ref:1171928BCKT",
+  "alt": "HOKA Speedgoat 7 Preto / Preto"
+ }
 ]
