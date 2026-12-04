@@ -106,3 +106,7 @@ Regras: gênero pela referência (Asics 1011=masc, 1012=fem; NB M/W); se não de
 - A cada atualização do catálogo: `python3 /mnt/project-files/catalogo/mercado-livre/mldesejado.py <site> raw.json <saída>/ml-desejado.json <mlconfig.json>` e enviar ml-desejado.json para a pasta Mercado Livre do computador.
 - No computador, `ml_sync.py` (Python puro) lê ml-desejado.json e ml-credenciais.json (app_id/secret que o Leonardo preenche; nunca pedir a chave no chat) e acerta estoque por SKU REF-tam, preço e fotos (url com ?v=hash; muda só quando a foto do site muda). `python ml_sync.py` simula; `aplicar` grava; log em ml-sync-log.json.
 - Tamanhos novos com estoque que o anúncio não tem são só avisados (ainda não cria variação).
+
+## Categorias do site (04/12/2026)
+- Uma fila de quadrados com foto e o nome embaixo, setas para os lados (6 por vez no computador, 2 e meia no celular). Aprovado pelo Leonardo como solução provisória ("ainda não era isso, mas vamos deixar assim"); ele quer voltar ao assunto com exemplos.
+- Foto = primeiro produto com foto da categoria; categoria sem nenhuma foto não aparece na fila (continua no menu). Já aceita foto própria por `cat_fotos` {grupo: caminho} no layout.json (tela no painel ainda não feita).
