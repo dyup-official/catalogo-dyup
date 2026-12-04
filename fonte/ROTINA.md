@@ -109,4 +109,4 @@ Regras: gênero pela referência (Asics 1011=masc, 1012=fem; NB M/W); se não de
 
 ## Categorias do site (04/12/2026)
 - Uma fila de quadrados com foto e o nome embaixo, setas para os lados (6 por vez no computador, 2 e meia no celular). Aprovado pelo Leonardo como solução provisória ("ainda não era isso, mas vamos deixar assim"); ele quer voltar ao assunto com exemplos.
-- Foto = primeiro produto com foto da categoria; categoria sem nenhuma foto não aparece na fila (continua no menu). Já aceita foto própria por `cat_fotos` {grupo: caminho} no layout.json (tela no painel ainda não feita).
+- Foto = primeiro produto com foto da categoria; categoria sem nenhuma foto não aparece na fila (continua no menu). O template já lê `LAYOUT.cat_fotos` {grupo: caminho}, mas o build.py ainda não passa esse campo nem copia as fotos; falta isso e a tela no painel.
