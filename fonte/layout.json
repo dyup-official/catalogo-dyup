@@ -56,5 +56,11 @@
   "Tops",
   "Garrafas",
   "Meias"
- ]
+ ],
+ "cat_produtos": {
+  "Bermudas": "adidas-adi365-2-em-1",
+  "Camisetas": "adidas-adi365-climacool-preta",
+  "Moletons": "nike-air-fleece-black",
+  "Tênis": "new-balance-supercomp-rebel-vrdc-vrd"
+ }
 }
