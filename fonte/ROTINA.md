@@ -110,3 +110,8 @@ Regras: gênero pela referência (Asics 1011=masc, 1012=fem; NB M/W); se não de
 ## Categorias do site (04/12/2026)
 - Uma fila de quadrados com foto e o nome embaixo, setas para os lados (6 por vez no computador, 2 e meia no celular). Aprovado pelo Leonardo como solução provisória ("ainda não era isso, mas vamos deixar assim"); ele quer voltar ao assunto com exemplos.
 - Foto = primeiro produto com foto da categoria; categoria sem nenhuma foto não aparece na fila (continua no menu). O template já lê `LAYOUT.cat_fotos` {grupo: caminho}, mas o build.py ainda não passa esse campo nem copia as fotos; falta isso e a tela no painel.
+
+## Parcelamento, Promoção e Novidade (08/12/2026)
+- Parcela mínima R$ 69,90, até 10x sem juros (10x a partir de R$ 699). Está em `template.html` (PARC_MIN) e em `pedido.html`.
+- Menu: o item "Encordoamento" virou "Promoção" (id `promocao`, link `#promocao`, lista os produtos com desconto do painel; some do menu se não houver nenhum).
+- Produto em promoção não leva o selo "Novidade" nem entra em Novidades.

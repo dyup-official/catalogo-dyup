@@ -204,7 +204,7 @@ if os.path.exists(BAN_F):
 LAY={"avisos":[{"texto":"Monte seu pedido aqui e envie direto pelo WhatsApp","link":""},{"texto":"Rua Cambira, 447 · Maringá · PR","link":"https://share.google/nZosb49XEzr8tWvHR"},{"texto":"Encordoamento de raquetes na loja","link":""}],
   "whatsapp":"5544991218494","whatsapp_encordoamento":"5544991771402","instagram":"dyup_official",
   "rodape":"Só tamanhos disponíveis · preços sujeitos a alteração",
-  "menu":[{"id":k,"mostrar":True} for k in ("novidades","marcas","tenis","vestuario","acessorios","encordoamento")],
+  "menu":[{"id":k,"mostrar":True} for k in ("novidades","marcas","tenis","vestuario","acessorios","promocao")],
   "categorias":["Tênis","Camisetas","Bermudas","Calças","Moletons","Jaquetas","Regatas","Bonés","Bolsas","Tops","Garrafas","Meias"]}
 LAY_F=os.path.join(AQUI,'layout.json')
 if os.path.exists(LAY_F): LAY.update({k:v for k,v in json.load(open(LAY_F)).items() if k in LAY})

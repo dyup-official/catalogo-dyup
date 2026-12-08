@@ -81,7 +81,7 @@ if(!P){
   document.getElementById("num").textContent = `Nº ${P.n} · ${dataTxt}`;
   document.title = `Pedido ${P.n} · DYUP`;
   const tot = P.itens.reduce((s,c)=>s+c.q*c.preco,0), pecas = P.itens.reduce((s,c)=>s+c.q,0);
-  const parc = Math.max(1, Math.min(10, Math.floor(tot/100)));
+  const parc = Math.max(1, Math.min(10, Math.floor((tot+0.001)/69.9)));
   document.getElementById("main").innerHTML = `
     <div class="cli"><div><span class="rf">Cliente</span><b>${esc(P.c||"Não informado")}</b></div><div><span class="rf">Itens</span><b>${pecas} ${pecas>1?"pares":"par"}</b></div></div>
     <ul>${P.itens.map(c=>`<li>
@@ -166,7 +166,7 @@ function gerarPdf(P, fotos, LOGO){
   doc.setTextColor(...CARB); doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.text("TOTAL", W-M-76, y+8.8);
   doc.setFont("helvetica","bold"); doc.setFontSize(15); doc.text(brl(tot), W-M-4, y+9.5, {align:"right"});
   // formas de pagamento
-  const parc = Math.max(1, Math.min(10, Math.floor(tot/100)));
+  const parc = Math.max(1, Math.min(10, Math.floor((tot+0.001)/69.9)));
   doc.setDrawColor(...CARB); doc.setLineWidth(.3); doc.roundedRect(M, y, 96, 40, 2, 2, "S");
   doc.setFont("helvetica","bold"); doc.setFontSize(10); doc.text("FORMAS DE PAGAMENTO", M+5, y+7);
   doc.setFont("helvetica","normal"); doc.setFontSize(9.5);
