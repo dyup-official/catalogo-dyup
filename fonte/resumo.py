@@ -8,4 +8,4 @@ for x in t[1:]:
 it=json.loads(re.search(r'const ITENS\s*=\s*(\[.*?\]);',open(sys.argv[2]).read(),re.S).group(1))
 pub=int(sys.argv[4]) if len(sys.argv)>4 else int(time.time()*1000)
 print(json.dumps({"data_saldo":sys.argv[3],"publicado_em":pub,"produtos_site":len(it),"com_foto":sum(1 for i in it if i.get('foto')),
-  "pecas_loja":int(float(tot[1])) if tot else None,"valor_loja":"R$ "+str(tot[3]) if tot else None,"em":int(time.time()*1000)},ensure_ascii=False))
+  "pecas_loja":int(float(tot[1])) if tot and len(tot)>2 else None,"valor_loja":"R$ "+str(tot[-1]) if tot and len(tot)>2 else None,"em":int(time.time()*1000)},ensure_ascii=False))
