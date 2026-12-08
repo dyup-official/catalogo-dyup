@@ -84,7 +84,7 @@ publish_files do arquivo como index.html no slug 02f6af4d (base_version do get_a
 - Parcelamento no site (02/12/2026): parcela mínima R$ 100, até 10x sem juros, sobre o preço final (com desconto). Abaixo de R$ 200 não mostra. Ajuste em PARC_MAX / parc() no template.html.
 
 ## Layout pelo painel (desde 02/12/2026)
-- Página "Layout" do painel (com os Banners dentro). Doc `layout/atual` (avisos [{texto, link}], whatsapp, whatsapp_encordoamento, instagram, rodape, menu [{id, mostrar}], categorias [ordem], pendente). Botão "Publicar layout" acorda o Claude e grava status/layout {estado:"pedido"}.
+- Página "Layout" do painel (com os Banners dentro). Doc `layout/atual` (avisos [{texto, link}], whatsapp, whatsapp_encordoamento, instagram, rodape, menu [{id, mostrar}], categorias [ordem], cat_produtos {grupo: pid}, pendente). Botão "Publicar layout" acorda o Claude e grava status/layout {estado:"pedido"}.
 - Ao publicar: status/layout = processando; gravar `fonte/layout.json` com esses campos (sem pendente/editado_em); build (o build valida e usa o padrão para o que faltar), conferir no navegador (faixa, menu, blocos, links), push; doc: pendente:false, publicado_em; status/layout = pronto; remontar o painel.
 - Desde 02/12/2026 o relatório do Linx vem com Cód.Barras, CST e NCM; parse.py acha as colunas pelo cabeçalho (aceita o formato antigo). Com `EAN_OUT=/mnt/project-files/catalogo/mercado-livre/eans.json` ele grava ref, tamanho, EAN e NCM (para o Mercado Livre; nunca no site).
 
@@ -110,6 +110,7 @@ Regras: gênero pela referência (Asics 1011=masc, 1012=fem; NB M/W); se não de
 ## Categorias do site (04/12/2026)
 - Uma fila de quadrados com foto e o nome embaixo, setas para os lados (6 por vez no computador, 2 e meia no celular). Aprovado pelo Leonardo como solução provisória ("ainda não era isso, mas vamos deixar assim"); ele quer voltar ao assunto com exemplos.
 - Foto = primeiro produto com foto da categoria; categoria sem nenhuma foto não aparece na fila (continua no menu). O template já lê `LAYOUT.cat_fotos` {grupo: caminho}, mas o build.py ainda não passa esse campo nem copia as fotos; falta isso e a tela no painel.
+- Foto da categoria escolhida no painel (08/12/2026): Layout > Categorias tem um seletor por categoria; grava `cat_produtos` {grupo: pid} em layout/atual. O site usa a foto desse produto; se o produto sair do estoque ou estiver em "Automático", volta ao primeiro com foto.
 
 ## Parcelamento, Promoção e Novidade (08/12/2026)
 - Parcela mínima R$ 69,90, até 10x sem juros (10x a partir de R$ 699). Está em `template.html` (PARC_MIN) e em `pedido.html`.

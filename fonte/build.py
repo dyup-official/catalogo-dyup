@@ -205,7 +205,8 @@ LAY={"avisos":[{"texto":"Monte seu pedido aqui e envie direto pelo WhatsApp","li
   "whatsapp":"5544991218494","whatsapp_encordoamento":"5544991771402","instagram":"dyup_official",
   "rodape":"Só tamanhos disponíveis · preços sujeitos a alteração",
   "menu":[{"id":k,"mostrar":True} for k in ("novidades","marcas","tenis","vestuario","acessorios","promocao")],
-  "categorias":["Tênis","Camisetas","Bermudas","Calças","Moletons","Jaquetas","Regatas","Bonés","Bolsas","Tops","Garrafas","Meias"]}
+  "categorias":["Tênis","Camisetas","Bermudas","Calças","Moletons","Jaquetas","Regatas","Bonés","Bolsas","Tops","Garrafas","Meias"],
+  "cat_produtos":{}}
 LAY_F=os.path.join(AQUI,'layout.json')
 if os.path.exists(LAY_F): LAY.update({k:v for k,v in json.load(open(LAY_F)).items() if k in LAY})
 import html as _h

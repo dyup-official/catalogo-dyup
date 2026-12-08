@@ -432,7 +432,7 @@ const ICO = {
   "Meias":'<path d="M8 2.5h6V13l4 3.5a2.5 2.5 0 0 1-3 4l-6-4a3 3 0 0 1-1-2.5Z"/><path d="M8 6h6"/>'};
 const GRUPOS = [...(LAYOUT.categorias||[]).filter(g=>ICO[g]), ...Object.keys(ICO).filter(g=>!(LAYOUT.categorias||[]).includes(g))];
 const slug = g => g.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-const fotoCat = g => { const c=(LAYOUT.cat_fotos||{})[g]; if(c) return [c,true]; const i=ITENS.find(x=>x.grupo===g&&x.foto); return [i?i.foto:"",false]; };
+const fotoCat = g => { const c=(LAYOUT.cat_fotos||{})[g]; if(c) return [c,true]; const pid=(LAYOUT.cat_produtos||{})[g], i=(pid&&ITENS.find(x=>x.pid===pid&&x.grupo===g&&x.foto))||ITENS.find(x=>x.grupo===g&&x.foto); return [i?i.foto:"",false]; };
 $("tiles").innerHTML = GRUPOS.filter(g=>fotoCat(g)[0]).map(g=>{ const [f,cheia]=fotoCat(g);
   return `<button class="tile" type="button" data-g="${g}" aria-pressed="false"><span class="im">${f?`<img src="${f}" alt="" loading="lazy"${cheia?' class="cheia"':""}>`:""}</span><b>${g}</b></button>`; }).join("");
 (()=>{ const T=$("tiles"), a=$("catAnt"), p=$("catProx"), passo=()=>T.clientWidth*0.8;
