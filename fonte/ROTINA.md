@@ -79,7 +79,7 @@ publish_files do arquivo como index.html no slug 02f6af4d (base_version do get_a
 
 ## Descontos pelo painel (desde 02/12/2026)
 - Página "Descontos" do painel. Coleção `promocoes/{pid}` (pct, ate AAAA-MM-DD ou "", marca, modelo, cor, refs, preco_cheio, pendente, remover, publicado_em). Botão "Publicar descontos" acorda o Claude e grava status/descontos {estado:"pedido"}.
-- Ao publicar: status/descontos = processando; montar `fonte/promocoes.json` {pid: {pct, ate}} com os docs sem remover (docs com remover → apagar o doc); build (o build grava "de", "pct", "ate" e o preço com desconto; o site volta ao preço cheio sozinho depois de "ate"), conferir, push; docs: pendente:false, publicado_em; status/descontos = pronto; remontar o painel.
+- Ao publicar: status/descontos = processando; montar `fonte/promocoes.json` {pid: {pct, ate, preco_final se houver}} (desde 08/12/2026 o painel aceita preço final em R$: `preco_final` manda no preço e o % do selo é calculado) com os docs sem remover (docs com remover → apagar o doc); build (o build grava "de", "pct", "ate" e o preço com desconto; o site volta ao preço cheio sozinho depois de "ate"), conferir, push; docs: pendente:false, publicado_em; status/descontos = pronto; remontar o painel.
 - Preço com desconto exato em centavos (aprovado 02/12/2026).
 - Parcelamento no site (02/12/2026): parcela mínima R$ 100, até 10x sem juros, sobre o preço final (com desconto). Abaixo de R$ 200 não mostra. Ajuste em PARC_MAX / parc() no template.html.
 

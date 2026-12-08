@@ -156,14 +156,19 @@ for it in L:
   a=PR.get(it['pid'],{})
   if a.get('destaque'): it['dest']=1
   if a.get('novidade') in ('sempre','nunca'): it['nov']=1 if a['novidade']=='sempre' else 0
-# descontos do painel (fonte/promocoes.json): {pid: {"pct": 20, "ate": "AAAA-MM-DD" ou ""}}; "de" guarda o preço cheio
+# descontos do painel (fonte/promocoes.json): {pid: {"pct": 20, "preco_final": 799.9 ou ausente, "ate": "AAAA-MM-DD" ou ""}}; "de" guarda o preço cheio
 PM_F=os.path.join(AQUI,'promocoes.json'); PM=json.load(open(PM_F)) if os.path.exists(PM_F) else {}
 for it in L:
   a=PM.get(it['pid'])
-  if a and 0<float(a.get('pct',0))<100 and (not a.get('ate') or a['ate']>=HOJE):
+  if not a or (a.get('ate') and a['ate']<HOJE): continue
+  pf=float(a.get('preco_final') or 0)
+  if 0<pf<it['preco']:  # preço final promocional digitado no painel (08/12/2026); o selo mostra o % arredondado
+    it['de']=it['preco']; it['preco']=round(pf,2); it['pct']=round((1-pf/it['de'])*100)
+  elif not pf and 0<float(a.get('pct',0))<100:
     it['de']=it['preco']; it['pct']=int(a['pct']) if float(a['pct']).is_integer() else float(a['pct'])
     it['preco']=round(it['de']*(1-float(a['pct'])/100),2)
-    if a.get('ate'): it['ate']=a['ate']
+  else: continue
+  if a.get('ate'): it['ate']=a['ate']
 # descrições aprovadas (fonte/descricoes.json), por marca e modelo; só entram as dos modelos que estão no site
 DES_F=os.environ.get('DESCRICOES',os.path.join(AQUI,'descricoes.json'))
 DES=json.load(open(DES_F)) if os.path.exists(DES_F) else {}
