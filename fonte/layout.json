@@ -1,1 +1,60 @@
-{"avisos":[{"texto":"10% de desconto no Pix","link":""},{"texto":"Monte seu pedido aqui e envie direto pelo WhatsApp","link":""},{"texto":"Rua Cambira, 447 · Maringá · PR","link":"https://share.google/nZosb49XEzr8tWvHR"}]}
+{
+ "avisos": [
+  {
+   "texto": "Até 10x no cartão | 10% de desconto no Pix",
+   "link": ""
+  },
+  {
+   "texto": "Monte seu pedido aqui e envie direto pelo WhatsApp | Entrega grátis para Maringá",
+   "link": ""
+  },
+  {
+   "texto": "Rua Cambira, 447 · Maringá · PR",
+   "link": "https://share.google/nZosb49XEzr8tWvHR"
+  }
+ ],
+ "whatsapp": "5544991218494",
+ "whatsapp_encordoamento": "5544991771402",
+ "instagram": "dyup_official",
+ "rodape": "Só tamanhos disponíveis · preços sujeitos a alteração",
+ "menu": [
+  {
+   "id": "novidades",
+   "mostrar": true
+  },
+  {
+   "id": "marcas",
+   "mostrar": true
+  },
+  {
+   "id": "tenis",
+   "mostrar": true
+  },
+  {
+   "id": "vestuario",
+   "mostrar": true
+  },
+  {
+   "id": "acessorios",
+   "mostrar": true
+  },
+  {
+   "id": "promocao",
+   "mostrar": true
+  }
+ ],
+ "categorias": [
+  "Tênis",
+  "Camisetas",
+  "Bermudas",
+  "Calças",
+  "Moletons",
+  "Jaquetas",
+  "Regatas",
+  "Bonés",
+  "Bolsas",
+  "Tops",
+  "Garrafas",
+  "Meias"
+ ]
+}
