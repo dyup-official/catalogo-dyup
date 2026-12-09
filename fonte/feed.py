@@ -4,7 +4,7 @@
 #   p/<pid>.html     (página própria de cada produto, com preço e dados estruturados, para o link do anúncio)
 # Uso: python3 feed.py <pasta do site>   (o build.py chama sozinho no fim)
 # Regras: só produtos com foto; um item por tamanho (item_group_id = produto); sem quantidade de pares e sem códigos HC.
-import json, os, re, sys, html
+import json, os, re, sys, html, hashlib
 from urllib.parse import quote
 from xml.sax.saxutils import escape as x
 
@@ -57,13 +57,16 @@ def fotos(i):
 def periodo(i):
     return f"{i.get('ent', '2026-12-09')}T00:00-03:00/{i['ate']}T23:59-03:00" if i.get('ate') else ''
 
+def curto(pid, n):  # o Google aceita id de até 50 caracteres
+    return pid if len(pid) <= n else pid[:n - 7] + '-' + hashlib.md5(pid.encode()).hexdigest()[:6]
+
 com_foto = [i for i in ITENS if i.get('foto')]
 itens = []
 for i in com_foto:
     cheio = i.get('de') or i['preco']
     for t in i['tam']:
         gt = next((EAN[(r, t)] for r in i['refs'] if (r, t) in EAN), '')
-        c = [('g:id', f"{i['pid']}-{re.sub(r'[^0-9A-Za-z]+', '', t) or 'u'}"), ('g:item_group_id', i['pid']),
+        c = [('g:id', (lambda tt: f"{curto(i['pid'], 49 - len(tt))}-{tt}")(re.sub(r'[^0-9A-Za-z]+', '', t) or 'u')), ('g:item_group_id', curto(i['pid'], 50)),
              ('g:title', titulo(i)), ('g:description', texto(i)), ('g:link', f"{URL}/p/{i['pid']}.html"),
              ('g:image_link', f"{URL}/{fotos(i)[0]}")]
         c += [('g:additional_image_link', f"{URL}/{f}") for f in fotos(i)[1:10]]
