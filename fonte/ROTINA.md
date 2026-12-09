@@ -116,3 +116,6 @@ Regras: gênero pela referência (Asics 1011=masc, 1012=fem; NB M/W); se não de
 - Parcela mínima R$ 69,90, até 10x sem juros (10x a partir de R$ 699). Está em `template.html` (PARC_MIN) e em `pedido.html`.
 - Menu: o item "Encordoamento" virou "Promoção" (id `promocao`, link `#promocao`, lista os produtos com desconto do painel; some do menu se não houver nenhum).
 - Produto em promoção não leva o selo "Novidade" nem entra em Novidades.
+
+## Google Shopping e Instagram (desde 09/12/2026)
+- O build roda `fonte/feed.py`, que grava `feed-google.xml` (um item por tamanho, só produtos com foto, EAN do Linx em g:gtin, preço cheio + sale_price nas promoções) e uma página por produto em `p/<pid>.html` (preço, tamanhos, botão de WhatsApp e dados estruturados). Endereço do arquivo: https://dyup.com.br/feed-google.xml, cadastrado no Google Merchant Center e no Gerenciador de Comércio da Meta pelo Leonardo. Gênero só vai quando o nome do produto diz (Fem/Masc).
