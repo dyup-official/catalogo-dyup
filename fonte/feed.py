@@ -132,7 +132,7 @@ footer{{text-align:center;color:#5b6167;font-size:13px;padding:24px}}
 <a class="bt zap" href="https://wa.me/{ZAP}?text={quote(msg)}">Comprar pelo WhatsApp</a>
 <a class="bt cat" href="../#p/{i['pid']}">Ver no catálogo e montar pedido</a>
 <p class="txt">{e(texto(i))}</p></div></main>
-<footer>DYUP · Rua Cambira, 447 · Maringá · PR</footer>
+<footer>DYUP · Rua Cambira, 447 · Maringá · PR · <a href="../trocas.html" style="color:inherit">Trocas e devoluções</a></footer>
 </body></html>
 '''
     open(os.path.join(P, i['pid'] + '.html'), 'w', encoding='utf-8').write(pg)

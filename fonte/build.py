@@ -216,6 +216,7 @@ html=html.replace('__DADOS__',json.dumps(L,ensure_ascii=False)).replace('__SALDO
 html='<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'+html+'\n</html>\n'
 open(os.path.join(SITE,'index.html'),'w').write(html)
 shutil.copy(os.path.join(AQUI,'pedido.html'),os.path.join(SITE,'pedido.html'))
+shutil.copy(os.path.join(AQUI,'trocas.html'),os.path.join(SITE,'trocas.html'))
 open(os.path.join(SITE,'.nojekyll'),'w').close()
 print(len(L),"itens")
 # arquivo de produtos para Google/Instagram e páginas p/<produto>.html (09/12/2026)
