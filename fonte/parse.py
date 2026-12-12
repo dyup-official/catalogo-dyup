@@ -20,7 +20,8 @@ for x in t:
     h=[(v[0] if isinstance(v,tuple) else str(v)).strip() for v in r]
     if 'Saldo' in h and any(v.startswith('Refer') for v in h):
       C={'ref':next(i for i,v in enumerate(h) if v.startswith('Refer')),'saldo':h.index('Saldo'),'preco':next(i for i,v in enumerate(h) if re.match(r'Preço (de )?Venda',v)),
-         'ean':next((i for i,v in enumerate(h) if 'Barras' in v),None),'ncm':h.index('NCM') if 'NCM' in h else None}
+         'ean':next((i for i,v in enumerate(h) if 'Barras' in v),None),'ncm':h.index('NCM') if 'NCM' in h else None,
+         'custo':next((i for i,v in enumerate(h) if v.startswith('Custo') and 'Unit' in v),None)}
       break
   else: continue
   break
@@ -35,7 +36,7 @@ def preco(s):
   s=s.strip()
   if ',' in s: return float(s.replace('.','').replace(',','.'))
   return float(s)/100
-out={};EAN=[]
+out={};EAN=[];CUS=[]
 for r in rows:
   d=re.sub(r'\s+',' ',r[1]).strip()
   gr,n=grupo(d)
@@ -49,8 +50,11 @@ for r in rows:
   # roupas: a mesma ref do Linx pode ter várias cores, então a chave é ref + descrição
   g=out.setdefault(ref if gr=='Tênis' else (ref,base),{"ref":ref,"grupo":gr,"desc":base[n:].strip(),"tam":{},"preco":preco(r[C['preco']])})
   g["tam"][tam]=g["tam"].get(tam,0)+int(float(r[C['saldo']]))
+  if C.get('custo') is not None:  # custo por tamanho (só para o painel privado; nunca vai para o site)
+    CUS.append({'ref':ref,'base':base,'tam':tam,'ean':(r[C['ean']].strip().removesuffix('.0') if C['ean'] is not None else ''),'qtd':int(float(r[C['saldo']])),'custo':preco(r[C['custo']])})
   if C['ean'] is not None and r[C['ean']].strip() not in ('','nan'):
     EAN.append({'ref':ref,'tam':tam,'ean':r[C['ean']].strip().removesuffix('.0'),'ncm':(r[C['ncm']].strip().removesuffix('.0') if C['ncm'] is not None else ''),'desc':d})
 print(json.dumps(list(out.values()),ensure_ascii=False))
 import os
+if os.environ.get('CUSTO_OUT') and CUS: json.dump(CUS,open(os.environ['CUSTO_OUT'],'w'),ensure_ascii=False,indent=0)
 if os.environ.get('EAN_OUT') and EAN: json.dump(EAN,open(os.environ['EAN_OUT'],'w'),ensure_ascii=False,indent=0)
