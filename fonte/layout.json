@@ -47,11 +47,11 @@
   "Tênis",
   "Camisetas",
   "Bermudas",
+  "Bonés",
   "Calças",
   "Moletons",
   "Jaquetas",
   "Regatas",
-  "Bonés",
   "Bolsas",
   "Tops",
   "Garrafas",
@@ -59,8 +59,9 @@
  ],
  "cat_produtos": {
   "Bermudas": "adidas-adi365-2-em-1",
+  "Bolsas": "head-pro-x-l-marrom-preto-9r-unis",
   "Camisetas": "adidas-adi365-climacool-preta",
   "Moletons": "nike-air-fleece-black",
-  "Tênis": "new-balance-supercomp-rebel-vrdc-vrd"
+  "Tênis": "new-balance-fuelcell-rebel-v5-bco-pto-vml"
  }
 }
