@@ -119,3 +119,7 @@ Regras: gênero pela referência (Asics 1011=masc, 1012=fem; NB M/W); se não de
 
 ## Google Shopping e Instagram (desde 09/12/2026)
 - O build roda `fonte/feed.py`, que grava `feed-google.xml` (um item por tamanho, só produtos com foto, EAN do Linx em g:gtin, preço cheio + sale_price nas promoções) e uma página por produto em `p/<pid>.html` (preço, tamanhos, botão de WhatsApp e dados estruturados). Endereço do arquivo: https://dyup.com.br/feed-google.xml, cadastrado no Google Merchant Center e no Gerenciador de Comércio da Meta pelo Leonardo. Gênero só vai quando o nome do produto diz (Fem/Masc).
+
+## Linx com custo (desde 12/12/2026)
+- O Leonardo passou a exportar ExportacaoRegistroInventario-custo-pdv.xls (Custo Icms Unit., Subtotal Custo, Preço Venda Unit, Subtotal, Marg.). parse.py acha "Preço Venda"/"Preço de Venda"; o custo NUNCA vai para site, feed ou ML.
+- resumo.py grava também custo_loja, dif_loja (venda − custo) e margem_loja (Marg. do Linx) em resumo/atual; o painel mostra em "Início" (só o dono lê).
