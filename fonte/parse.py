@@ -19,7 +19,7 @@ for x in t:
   for r in [list(x.columns)]+x.values.tolist():
     h=[(v[0] if isinstance(v,tuple) else str(v)).strip() for v in r]
     if 'Saldo' in h and any(v.startswith('Refer') for v in h):
-      C={'ref':next(i for i,v in enumerate(h) if v.startswith('Refer')),'saldo':h.index('Saldo'),'preco':next(i for i,v in enumerate(h) if v.startswith('Preço de Venda')),
+      C={'ref':next(i for i,v in enumerate(h) if v.startswith('Refer')),'saldo':h.index('Saldo'),'preco':next(i for i,v in enumerate(h) if re.match(r'Preço (de )?Venda',v)),
          'ean':next((i for i,v in enumerate(h) if 'Barras' in v),None),'ncm':h.index('NCM') if 'NCM' in h else None}
       break
   else: continue
