@@ -123,3 +123,6 @@ Regras: gênero pela referência (Asics 1011=masc, 1012=fem; NB M/W); se não de
 ## Linx com custo (desde 12/12/2026)
 - O Leonardo passou a exportar ExportacaoRegistroInventario-custo-pdv.xls (Custo Icms Unit., Subtotal Custo, Preço Venda Unit, Subtotal, Marg.). parse.py acha "Preço Venda"/"Preço de Venda"; o custo NUNCA vai para site, feed ou ML.
 - resumo.py grava também custo_loja, dif_loja (venda − custo) e margem_loja (Marg. do Linx) em resumo/atual; o painel mostra em "Início" (só o dono lê).
+
+## SEO local (12/12/2026)
+O build.py chama `fonte/seo.py` depois do feed.py: gera as páginas de busca local (loja-de-corrida-maringa, tenis-de-corrida-maringa, artigos-de-tenis-maringa, roupas-esportivas-maringa e marcas/<marca>.html), o sitemap.xml e o robots.txt, e põe os links dessas páginas no rodapé das páginas de produto. O título, a descrição, os dados da loja (SportingGoodsStore) e o texto "Loja de corrida e artigos esportivos em Maringá" ficam no template.html.

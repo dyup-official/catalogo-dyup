@@ -1,7 +1,12 @@
-<title>DYUP</title>
+<title>DYUP | Loja de Corrida e Artigos Esportivos em Maringá</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<meta name="description" content="Catálogo DYUP: tênis, roupas e acessórios esportivos disponíveis na loja. Rua Cambira, 447, Maringá.">
+<meta name="description" content="Loja de corrida e artigos esportivos em Maringá (PR). Tênis de corrida HOKA, ASICS, Nike, New Balance e Adidas, roupas de performance e tênis de quadra. Até 10x e entrega grátis em Maringá.">
+<link rel="canonical" href="https://dyup.com.br/">
+<meta property="og:type" content="website"><meta property="og:title" content="DYUP | Loja de Corrida e Artigos Esportivos em Maringá">
+<meta property="og:description" content="Tênis de corrida, roupas de performance e artigos de tênis. Rua Cambira, 447, Maringá (PR).">
+<meta property="og:url" content="https://dyup.com.br/"><meta property="og:image" content="https://dyup.com.br/img/icone.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportingGoodsStore","@id":"https://dyup.com.br/#loja","name":"DYUP","url":"https://dyup.com.br/","logo":"https://dyup.com.br/img/icone.png","image":"https://dyup.com.br/img/icone.png","description":"Loja de corrida e artigos esportivos em Maringá (PR): tênis de corrida, roupas de performance e artigos de tênis.","telephone":"+55 44 99121-8494","address":{"@type":"PostalAddress","streetAddress":"Rua Cambira, 447 (complexo Flow Tennis Performance)","addressLocality":"Maringá","addressRegion":"PR","postalCode":"87050-660","addressCountry":"BR"},"areaServed":["Maringá","Sarandi","Paiçandu","Marialva"],"paymentAccepted":"Cartão de crédito, cartão de débito, Pix","sameAs":["https://www.instagram.com/dyup_official/"]}</script>
 <link rel="icon" href="img/icone.png">
 <meta name="google-site-verification" content="BYHqw9PFR7ctjd8wbKSMIFOMzOVEPEO3oHoiTy6Nijw">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -20,6 +25,7 @@
 :root[data-theme="dark"]{
   --bg:#0b1117; --fg:#F8F7F2; --muted:#9aa1a8; --line:#24303b; --card:#101820;
   --tile:#17222c; --tile-fg:#F8F7F2; --chip:#1c2833; --chip-on:#D0DF00; --chip-on-fg:#101820; color-scheme:dark}
+.sobre{border-top:1px solid var(--line);margin-top:28px;padding:22px 0 4px;color:var(--muted);font-size:14px}.sobre h1{font-size:17px;color:var(--fg);margin:0 0 8px}.sobre p{max-width:820px;margin:0 0 12px}.sobre nav{display:flex;flex-wrap:wrap;gap:6px 16px}.sobre a{color:var(--fg)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.45}
@@ -368,6 +374,11 @@ __AVISOS__
   </div>
 </main>
 
+<section class="sobre"><div class="wrap">
+<h1>Loja de corrida e artigos esportivos em Maringá</h1>
+<p>A DYUP é uma loja especializada em corrida e tênis em Maringá (PR), dentro do complexo Flow Tennis Performance, na Rua Cambira, 447, Zona 08. Trabalhamos com tênis de corrida HOKA, ASICS, Nike, New Balance e Adidas, roupas de performance, meias de compressão Compressport e artigos de tênis, com atendimento especializado para escolher o tênis certo para o seu treino. Até 10x no cartão, desconto no Pix e entrega grátis em Maringá; atendemos também Sarandi, Paiçandu, Marialva e região.</p>
+<nav aria-label="Páginas da loja"><a href="loja-de-corrida-maringa.html">Loja de corrida em Maringá</a><a href="tenis-de-corrida-maringa.html">Tênis de corrida</a><a href="artigos-de-tenis-maringa.html">Artigos de tênis</a><a href="roupas-esportivas-maringa.html">Roupas esportivas</a><a href="marcas/hoka.html">HOKA</a><a href="marcas/asics.html">ASICS</a><a href="marcas/nike.html">Nike</a><a href="marcas/new-balance.html">New Balance</a><a href="marcas/adidas.html">Adidas</a><a href="marcas/compressport.html">Compressport</a><a href="marcas/lacoste.html">Lacoste</a></nav>
+</div></section>
 <footer><div class="wrap">__RODAPE__ · <a href="trocas.html" style="color:inherit">Trocas e devoluções</a></div></footer>
 
 <button class="carBtn" id="carBtn" type="button" aria-haspopup="dialog">
@@ -446,7 +457,7 @@ const GRUPOS = [...(LAYOUT.categorias||[]).filter(g=>ICO[g]), ...Object.keys(ICO
 const slug = g => g.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const fotoCat = g => { const c=(LAYOUT.cat_fotos||{})[g]; if(c) return [c,true]; const pid=(LAYOUT.cat_produtos||{})[g], i=(pid&&ITENS.find(x=>x.pid===pid&&x.grupo===g&&x.foto))||ITENS.find(x=>x.grupo===g&&x.foto); return [i?i.foto:"",false]; };
 $("tiles").innerHTML = GRUPOS.filter(g=>fotoCat(g)[0]).map(g=>{ const [f,cheia]=fotoCat(g);
-  return `<button class="tile" type="button" data-g="${g}" aria-pressed="false"><span class="im">${f?`<img src="${f}" alt="" loading="lazy"${cheia?' class="cheia"':""}>`:""}</span><b>${g}</b></button>`; }).join("");
+  return `<button class="tile" type="button" data-g="${g}" aria-pressed="false"><span class="im">${f?`<img src="${f}" alt="${g}" loading="lazy"${cheia?' class="cheia"':""}>`:""}</span><b>${g}</b></button>`; }).join("");
 (()=>{ const T=$("tiles"), a=$("catAnt"), p=$("catProx"), passo=()=>T.clientWidth*0.8;
   a.onclick=()=>T.scrollBy({left:-passo()}); p.onclick=()=>T.scrollBy({left:passo()});
   const at=()=>{ a.disabled=T.scrollLeft<4; p.disabled=T.scrollLeft+T.clientWidth>=T.scrollWidth-4; };
@@ -493,7 +504,7 @@ function render(){
   $("grade").innerHTML = L.length ? L.map(i => `
     <article class="card">
       <div class="foto${i.foto?" tem":""}${cz(i)?" cinza":""}" data-prod="${i.id}" role="button" tabindex="0" aria-label="Ver ${i.marca} ${i.modelo}">
-        ${i.foto?`<img class="p" src="${i.foto}" alt="${i.marca} ${i.modelo} ${i.cor}" loading="lazy">`:`<img class="c" src="${CIRC}" alt="">`}
+        ${i.foto?`<img class="p" src="${i.foto}" alt="${i.marca} ${i.modelo} ${i.cor}" loading="lazy">`:`<img class="c" src="${CIRC}" alt="${i.marca} ${i.modelo}">`}
         <span class="cat">${i.grupo==="Tênis"?i.cat:i.grupo}</span>
         ${novo(i)?`<span class="novo">Novidade</span>`:""}${i.de?`<span class="off">-${i.pct}%</span>`:""}
         ${i.foto?`<span class="lupa" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></span>`:""}
@@ -578,7 +589,7 @@ function pintaProd(){
   $("prodC").innerHTML = `
     <div class="gal">
       ${fotos.length ? `<div class="g${cz(i)?" cinza":""}" id="prodG" role="button" tabindex="0" aria-label="Ver foto maior"><img src="${fotos[prodFoto][0]}" alt="${i.marca} ${i.modelo} ${i.cor}"></div>` : `<div class="g" style="cursor:default;background:var(--tile)"></div>`}
-      ${fotos.length>1 ? `<div class="min">${fotos.map((f,n)=>`<button type="button" class="${cz(i)?"cinza":""}" data-f="${n}" aria-pressed="${n===prodFoto}" aria-label="Foto ${n+1}"><img src="${f[0]}" alt=""></button>`).join("")}</div>` : ""}
+      ${fotos.length>1 ? `<div class="min">${fotos.map((f,n)=>`<button type="button" class="${cz(i)?"cinza":""}" data-f="${n}" aria-pressed="${n===prodFoto}" aria-label="Foto ${n+1}"><img src="${f[0]}" alt="${i.marca} ${i.modelo} foto ${n+1}"></button>`).join("")}</div>` : ""}
     </div>
     <div>
       <div class="mk">${i.marca}${i.grupo==="Tênis"?" · "+i.cat:""}</div>
@@ -643,7 +654,7 @@ function pintaCar(){
   $("carZap").setAttribute("aria-disabled", !car.length);
   $("carZap").href = linkZap();
   $("carL").innerHTML = car.length ? car.map((c,x)=>{ const i=item(c.k); return `<li>
-      ${i&&i.foto?`<img src="${i.foto}" alt="">`:`<span></span>`}
+      ${i&&i.foto?`<img src="${i.foto}" alt="${i.marca} ${i.modelo}">`:`<span></span>`}
       <div><div class="t">${c.marca} ${c.modelo}</div><div class="s">${c.cor?c.cor+" · ":""}Tam. ${c.tam}</div><div class="p">${brl(c.preco)}</div></div>
       <div><div class="qt"><button type="button" data-x="${x}" data-d="-1" aria-label="Diminuir">−</button><span>${c.q}</span><button type="button" data-x="${x}" data-d="1" aria-label="Aumentar">+</button></div>
       <button class="rm" type="button" data-rm="${x}">Remover</button></div></li>`; }).join("")
@@ -738,7 +749,7 @@ function vaiPara(h, rolar){
 (function(){
   const B = BANNERS.filter(b=>b.img && b.link); if(!B.length) return;
   $("banners").hidden = false;
-  $("trilho").innerHTML = B.map((b,k)=>`<a href="${b.link}" aria-label="${b.alt||"Banner "+(k+1)}"><picture>${b.img_cel?`<source media="(max-width:860px)" srcset="${b.img_cel}">`:""}<img src="${b.img}" alt="${b.alt||""}" ${k?'loading="lazy"':""}></picture></a>`).join("");
+  $("trilho").innerHTML = B.map((b,k)=>`<a href="${b.link}" aria-label="${b.alt||"Banner "+(k+1)}"><picture>${b.img_cel?`<source media="(max-width:860px)" srcset="${b.img_cel}">`:""}<img src="${b.img}" alt="${b.alt||"DYUP, loja de corrida em Maringá"}" ${k?'loading="lazy"':""}></picture></a>`).join("");
   $("pontos").innerHTML = B.length>1 ? B.map((_,k)=>`<button type="button" aria-label="Banner ${k+1}" data-b="${k}"></button>`).join("") : "";
   if(B.length<2){ $("banAnt").hidden=$("banProx").hidden=true; }
   let n=0, timer;
