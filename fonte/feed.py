@@ -52,8 +52,9 @@ def texto(i):
         t = f"{titulo(i)}, {i['grupo'].lower()} {i['marca']}."
     return t + ' Produto novo, original, da loja DYUP em Maringá (PR).'
 def fotos(i):
-    if i.get('fotos'): return [g for _, g in i['fotos']]
-    return [i.get('zoom') or i['foto']]
+    # caminhos com espaço (ref do Linx com espaço, ex.: "753107 010100") viram %20 para URL válida
+    if i.get('fotos'): return [g.replace(' ', '%20') for _, g in i['fotos']]
+    return [(i.get('zoom') or i['foto']).replace(' ', '%20')]
 def periodo(i):
     return f"{i.get('ent', '2026-12-09')}T00:00-03:00/{i['ate']}T23:59-03:00" if i.get('ate') else ''
 
