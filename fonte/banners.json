@@ -1,5 +1,11 @@
 [
  {
+  "img": "banner-ellipse.jpg",
+  "img_cel": "banner-ellipse-celular.jpg",
+  "link": "ref:MELPS2DF",
+  "alt": "NEW BALANCE Fresh Foam Ellipse"
+ },
+ {
   "img": "banner-adidas-confeccao.jpg",
   "img_cel": "banner-adidas-confeccao-celular.jpg",
   "link": "marca:ADIDAS",
