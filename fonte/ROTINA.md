@@ -131,4 +131,4 @@ O build.py chama `fonte/seo.py` depois do feed.py: gera as páginas de busca loc
 
 ## Bolas (desde 13/12/2026)
 - Grupo "Bolas" do Linx entra no site (parse.py GRUPOS, build.py categorias, template ICO e menu Acessórios, feed Tennis Balls). Nome: parse tira "|" e " - " (BOLA HEAD PRO - 3B |TUBO vira HEAD PRO 3B TUBO).
-- Tubo de bola: não recortar nem pôr sombra; só enquadrar a foto original no quadrado 1000x1000 (pedido de 13/12/2026).
+- Tubo de bola: não recortar nem pôr sombra; aparar o branco em volta e ampliar até ocupar a altura do quadrado 1000x1000 (pedidos de 13/12/2026).
