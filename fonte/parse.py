@@ -4,7 +4,7 @@ t=pd.read_html(f,header=None)
 # Grupos que entram no site (o Linx exporta a loja inteira; o resto fica de fora)
 GRUPOS=[("Tênis","TENIS"),("Camisetas","CAMISETAS?"),("Bermudas","BERMUDAS?"),("Calças","CALCAS?"),("Moletons","MOLETOM|MOLETONS"),
   ("Jaquetas","JAQUETAS?"),("Regatas","REGATAS?"),("Bonés","BONES?"),("Bolsas","BOLSAS?"),("Tops","TOPS?"),
-  ("Garrafas","GARRAFAS?"),("Meias","MEIAS?"),("Saias","SAIAS?"),
+  ("Garrafas","GARRAFAS?"),("Bolas","BOLAS?"),("Meias","MEIAS?"),("Saias","SAIAS?"),
   # sinônimos do Linx
   ("Bermudas","SHORTS?"),("Camisetas","CAMISAS?"),("Bolsas","MOCHILAS?|RAQUETEIRAS?|THERMOBAGS?"),("Bonés","VISEIRAS?"),("Calças","LEGGINGS?")]
 sem_acento=lambda s:unicodedata.normalize('NFD',s).encode('ascii','ignore').decode().upper()
@@ -48,6 +48,7 @@ for r in rows:
   if ref.endswith('.0'): ref=ref[:-2]
   if ref.lower()=='nan': ref=''
   # roupas: a mesma ref do Linx pode ter várias cores, então a chave é ref + descrição
+  if gr=='Bolas': base=re.sub(r'\s+',' ',re.sub(r'\s*[|]\s*|\s+-\s+',' ',base)).strip()  # 'BOLA HEAD PRO - 3B |TUBO' vira 'BOLA HEAD PRO 3B TUBO'
   g=out.setdefault(ref if gr=='Tênis' else (ref,base),{"ref":ref,"grupo":gr,"desc":base[n:].strip(),"tam":{},"preco":preco(r[C['preco']])})
   g["tam"][tam]=g["tam"].get(tam,0)+int(float(r[C['saldo']]))
   if C.get('custo') is not None:  # custo por tamanho (só para o painel privado; nunca vai para o site)

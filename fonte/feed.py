@@ -26,7 +26,8 @@ if os.path.exists(EAN_F):
         if e.get('ean') and re.fullmatch(r'\d{8,14}', e['ean']): EAN[(e['ref'], str(e['tam']))] = e['ean']
 
 CATG = {'Tênis': 'Apparel & Accessories > Shoes', 'Meias': 'Apparel & Accessories > Clothing > Underwear & Socks > Socks',
-        'Bonés': 'Apparel & Accessories > Clothing Accessories > Hats', 'Bolsas': 'Apparel & Accessories > Handbags, Wallets & Cases'}
+        'Bonés': 'Apparel & Accessories > Clothing Accessories > Hats', 'Bolsas': 'Apparel & Accessories > Handbags, Wallets & Cases',
+        'Bolas': 'Sporting Goods > Athletics > Tennis > Tennis Balls'}
 ROUPA = {'Camisetas', 'Bermudas', 'Tops', 'Regatas', 'Calças', 'Saias', 'Moletons', 'Jaquetas'}
 def categoria(i):
     if i['grupo'] in CATG: return CATG[i['grupo']]
