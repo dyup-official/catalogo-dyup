@@ -4,14 +4,14 @@
   "ate": ""
  },
  "asics-gel-nimbus-28-solid-air-calm-indigo": {
-  "pct": 46,
+  "pct": 48,
   "ate": "",
-  "preco_final": 699.9
+  "preco_final": 669.9
  },
  "asics-gel-nimbus-28-white-stadium-orange": {
-  "pct": 30,
+  "pct": 33,
   "ate": "",
-  "preco_final": 699.9
+  "preco_final": 669.9
  },
  "asics-gel-resolution-x-clay-azul": {
   "pct": 30,
@@ -140,5 +140,20 @@
  "asics-court-ff-3-clay-soft-oat-dusty-mauve": {
   "pct": 30,
   "ate": "2026-12-30"
+ },
+ "asics-gel-nimbus-28-dahlia-white": {
+  "pct": 33,
+  "ate": "",
+  "preco_final": 669.9
+ },
+ "asics-gel-nimbus-28-soft-cream": {
+  "pct": 33,
+  "ate": "",
+  "preco_final": 669.9
+ },
+ "asics-gel-nimbus-28-vintage-khaki-khaki-green": {
+  "pct": 48,
+  "ate": "",
+  "preco_final": 669.9
  }
 }
