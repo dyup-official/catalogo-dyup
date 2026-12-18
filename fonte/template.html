@@ -150,7 +150,7 @@ main .wrap{padding-block:20px 48px}
 .foto.tem .ref{color:#6b7178}
 .foto .ref{position:relative;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#9aa1a8}
 .foto .off{z-index:1;position:absolute;left:14px;bottom:14px;font:700 12px/1 var(--mono);letter-spacing:.06em;background:var(--volt);color:var(--carbono);padding:5px 7px;border-radius:3px}
-.precos{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.parc{font:500 12px/1.2 var(--mono);letter-spacing:.04em;color:var(--muted);text-transform:uppercase}.de{font:500 12px/1 var(--mono);color:var(--muted);text-decoration:line-through}
+.precos{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}.pixl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pixl b{font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}.precos .parc.parcc{text-transform:none;font-size:11.5px;letter-spacing:0;line-height:1.35}.parc{font:500 12px/1.2 var(--mono);letter-spacing:.04em;color:var(--muted);text-transform:uppercase}.de{font:500 12px/1 var(--mono);color:var(--muted);text-decoration:line-through}
 .foto .novo{z-index:1;position:absolute;right:14px;top:14px;font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:var(--carbono);color:var(--volt);padding:4px 6px;border-radius:3px}
 .foto .cat{z-index:1;position:absolute;left:14px;top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--volt)}
 .info{padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -302,6 +302,21 @@ body.vendo{overflow:hidden}
 body.menuAberto{overflow:hidden}
 body.menuAberto #carBtn{display:none}
 @media(max-width:600px){.aviso{font-size:10px;letter-spacing:.06em}.avisos span{white-space:normal;line-height:1.25;padding:0 10px}}
+
+/* quadro de performance e etiquetas (18/12/2026) */
+.etq{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 2px}.etq span{font:600 9.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;padding:3px 5px;border-radius:3px;opacity:.85}
+.qp{margin-top:22px;background:#101820;color:#F8F7F2;border-radius:14px;padding:18px 16px;border:1px solid rgba(248,247,242,.08)}
+.qp .qt{font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--volt);margin-bottom:16px}
+.qr{margin-bottom:18px}.ql{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:#a3abb3;margin-bottom:7px}.ql b{color:#F8F7F2;font-weight:600;text-align:right}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.seg i{height:8px;border-radius:2px;background:#33404c}.seg i.on{background:var(--volt)}
+.segl{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:10.5px;color:#7d8790;margin-top:5px}.segl .on{color:var(--volt);font-weight:600}
+.chp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.chp span{border:1px solid #33404c;border-radius:8px;padding:9px 4px;text-align:center;font-size:12px;color:#7d8790}.chp span.on{background:var(--volt);border-color:var(--volt);color:#101820;font-weight:700}
+.drp{display:flex;gap:14px;align-items:center;color:#F8F7F2}.drp svg{flex:1 1 55%;min-width:0;height:auto}
+.dv{font:700 30px/1 var(--mono);color:var(--volt)}.dv small{font-size:13px;color:#F8F7F2}.dt{font-size:11.5px;color:#a3abb3;margin-top:5px;line-height:1.4}
+.esc{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,#33404c 0 33.3%,#46525e 33.3% 66.6%,#33404c 66.6%);margin-top:12px}.esc b{position:absolute;top:-5px;width:4px;height:16px;background:var(--volt);border-radius:2px}
+.escl{display:flex;justify-content:space-between;font-size:10.5px;color:#7d8790;margin-top:6px}
+.qi{margin:0;font-size:14px;color:#F8F7F2}
+.qf{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:12.5px;margin:4px 0 0;padding-top:14px;border-top:1px solid #26313b}.qf dt{color:#a3abb3}.qf dd{margin:0}
 </style>
 
 <div class="aviso" aria-label="Avisos"><div class="wrap"><div class="avisos" id="avisos">
@@ -411,7 +426,13 @@ const LAYOUT = __LAYOUT__;
 // parcelamento: parcela mínima de R$ 69,90 (regra da loja desde 08/12/2026), até PARC_MAX vezes (10x a partir de R$ 699)
 const PARC_MAX = 10, PARC_MIN = 69.9;
 const parc = v => { const n = Math.min(PARC_MAX, Math.floor((v + 0.001) / PARC_MIN)); return n >= 2 ? `ou ${n}x de ${brl(Math.round(v / n * 100) / 100)} sem juros` : ""; };
-const precoH = i => `<span class="precos">${i.de ? `<s class="de">${brl(i.de)}</s>` : ""}<span class="preco">${brl(i.preco)}</span>${parc(i.preco) ? `<span class="parc">${parc(i.preco)}</span>` : ""}</span>`;
+// Pix: 10% de desconto à vista, mostrado só nos produtos sem desconto (pedido do Leonardo, 18/12/2026)
+const PIX_PCT = 10;
+const pixV = v => Math.round(v * (100 - PIX_PCT)) / 100;
+const parcC = v => { const n = Math.min(PARC_MAX, Math.floor((v + 0.001) / PARC_MIN)); return n >= 2 ? `ou ${brl(v)} em até ${n}x de ${brl(Math.round(v / n * 100) / 100)} sem juros` : `ou ${brl(v)} no cartão`; };
+const precoH = i => i.de
+  ? `<span class="precos"><s class="de">${brl(i.de)}</s><span class="preco">${brl(i.preco)}</span>${parc(i.preco) ? `<span class="parc">${parc(i.preco)}</span>` : ""}</span>`
+  : `<span class="precos"><span class="pixl"><span class="preco">${brl(pixV(i.preco))}</span><b>no Pix</b></span><span class="parc parcc">${parcC(i.preco)}</span></span>`;
 // selo "Novidade": 30 dias a partir da entrada do produto no site (ent); some sozinho depois. Cargas iniciais (até 27/10/2026) não contam.
 // fotos no fundo #F8F7F2 (tênis e, desde 28/11, roupas); as da lista ainda têm fundo branco
 const FOTO_BRANCA = new Set(["fotos/FN3307-229.jpg","fotos/FN3355-010.jpg"]);
@@ -517,7 +538,8 @@ function render(){
           <h2><a href="#p/${i.pid}" data-prod="${i.id}">${i.modelo}</a></h2>
           ${i.cor?`<div class="cor">${i.cor}</div>`:""}
           <div class="refl">REF ${i.refs.join(" · ")}</div>
-          <a class="ver" href="#p/${i.pid}" data-prod="${i.id}">${DESCR[i.mk]?"Ver detalhes e ficha técnica":"Ver detalhes"}</a>
+          ${etiq(i)}
+          <a class="ver" href="#p/${i.pid}" data-prod="${i.id}">${DESCR[i.mk]?"Ver quadro de performance":"Ver detalhes"}</a>
         </div>
         ${i.hc.length?`<div class="hc">${i.hc.map(k=>`<span>${HCN[k]}</span>`).join("")}</div>`:""}
         <div>
@@ -574,6 +596,34 @@ $("opcoes").addEventListener("change", e=>{
 const DESCR = __DESCR__;
 const FICHA = [["amortecimento","Amortecimento"],["pisada","Pisada"],["drop","Drop"],["peso","Peso"],["entressola","Entressola"],["cabedal","Cabedal"],["solado","Solado"]];
 const TITULO = document.title;
+// Quadro de performance (18/12/2026): amortecimento em 4 níveis, pisada, drop desenhado (calcanhar à esquerda, ponta à direita, como as fotos) e ficha
+const AMORT = {"mínimo":1,"firme":1,"médio":2,"equilibrado":2,"responsivo":2,"moderado":2,"alto":3,"macio":3,"máximo":4,"extra macio":4,"maximo":4};
+const dropN = d => { const m = String(d.drop||"").match(/(\d+(?:[.,]\d+)?)/); return m ? parseFloat(m[1].replace(",", ".")) : null; };
+const pisadaOn = p => { p = (p||"").toLowerCase(); return ["supinada","neutra","pronada"].filter(k => p.includes(k)); };
+function etiq(i){ const d = DESCR[i.mk]; if(!d || i.grupo!=="Tênis") return ""; const t = [];
+  const p = pisadaOn(d.pisada); if(p.length) t.push("Pisada " + p.map(x=>x.replace("neutra","neutra")).join("/"));
+  const n = dropN(d); if(n!=null) t.push("Drop " + String(n).replace(".", ",") + " mm");
+  return t.length ? `<div class="etq">${t.map(x=>`<span>${x}</span>`).join("")}</div>` : ""; }
+function quadro(d){
+  const a = AMORT[(d.amortecimento||"").trim().toLowerCase()], p = pisadaOn(d.pisada), n = dropN(d);
+  const nv = ["Mínimo","Médio","Alto","Máximo"];
+  let h = `<div class="qp"><div class="qt">Quadro de performance</div>`;
+  if(a) h += `<div class="qr"><div class="ql">Amortecimento <b>${d.amortecimento}</b></div><div class="seg">${nv.map((_,k)=>`<i class="${k<a?"on":""}"></i>`).join("")}</div><div class="segl">${nv.map((x,k)=>`<span class="${k===a-1?"on":""}">${x}</span>`).join("")}</div></div>`;
+  if(p.length) h += `<div class="qr"><div class="ql">Pisada${p.length===1 && d.pisada.trim().toLowerCase()!==p[0] ? ` <b>${d.pisada}</b>` : ""}</div><div class="chp">${["supinada","neutra","pronada"].map(k=>`<span class="${p.includes(k)?"on":""}">${k[0].toUpperCase()+k.slice(1)}</span>`).join("")}</div></div>`;
+  if(n!=null){ const hg = Math.max(2, Math.min(14, n)) * 1.6, x = String(n).replace(".", ",");
+    const fx = n<=4 ? "Drop baixo: pisada mais natural, pede panturrilha mais preparada." : n<=8 ? "Drop médio: transição equilibrada entre calcanhar e ponta." : "Drop alto: tira carga da panturrilha e favorece quem pisa de calcanhar.";
+    h += `<div class="qr"><div class="ql">Drop <b>diferença de altura entre calcanhar e ponta</b></div>
+    <div class="drp"><svg viewBox="0 0 170 74" aria-hidden="true"><path d="M162 60 Q166 50 154 48 L24 ${48-hg} Q10 ${48-hg} 10 ${58-hg} L10 60 Z" fill="currentColor" opacity=".42"/><path d="M10 60 L162 60" stroke="currentColor" opacity=".5"/>
+    <line x1="4" y1="48" x2="154" y2="48" stroke="var(--volt)" stroke-dasharray="3 3"/><path d="M2 ${48-hg} L6 ${48-hg} M4 ${48-hg} L4 48 M2 48 L6 48" stroke="var(--volt)" stroke-width="1.5"/>
+    <text x="30" y="${44-hg}" fill="var(--volt)" font-size="9" text-anchor="middle" font-family="JetBrains Mono,monospace">+${x} mm</text>
+    <text x="24" y="71" fill="currentColor" opacity=".6" font-size="8" text-anchor="middle">calcanhar</text><text x="148" y="71" fill="currentColor" opacity=".6" font-size="8" text-anchor="middle">ponta</text></svg>
+    <div><div class="dv">${x}<small> mm</small></div><div class="dt">${fx}</div></div></div>
+    <div class="esc"><b style="left:calc(${Math.min(12,n)/12*100}% - 2px)"></b></div><div class="escl"><span>0 · baixo</span><span>médio</span><span>alto · 12+</span></div></div>`; }
+  if(d.indicado) h += `<div class="qr"><div class="ql">Indicado para</div><p class="qi">${d.indicado}</p></div>`;
+  const fic = [["peso","Peso"],["entressola","Entressola"],["cabedal","Cabedal"],["solado","Solado"]].filter(([k])=>d[k] && d[k]!=="—");
+  if(fic.length) h += `<dl class="qf">${fic.map(([k,r])=>`<dt>${r}</dt><dd>${d[k]}</dd>`).join("")}</dl>`;
+  return h + `</div>`;
+}
 let prodAtual = null, prodFoto = 0, prodEmpurrou = false;
 function abreProd(i, push){
   if(!i) return;
@@ -605,8 +655,8 @@ function pintaProd(){
       ${sel[i.id]?"":`<div class="dica" style="margin-top:8px">Escolha o tamanho para adicionar</div>`}
       ${i.hc.length?`<div class="bloco"><div class="rot">Bom para</div><div class="hc" style="margin-top:8px">${i.hc.map(k=>`<span>${HCN[k]}</span>`).join("")}</div></div>`:""}
       ${d ? `<div class="bloco"><div class="rot">Descrição</div><p class="desc">${d.descricao}</p>
-        ${d.indicado?`<p class="ind"><b>Indicado para:</b> ${d.indicado}</p>`:""}</div>
-        <div class="bloco"><div class="rot">Ficha técnica</div><dl>${FICHA.map(([k,r])=>`<dt>${r}</dt><dd>${d[k]||"—"}</dd>`).join("")}</dl></div>` : ""}
+</div>
+        ${quadro(d)}` : ""}
     </div>`;
 }
 function fechaProd(){
