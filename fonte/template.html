@@ -426,13 +426,11 @@ const LAYOUT = __LAYOUT__;
 // parcelamento: parcela mínima de R$ 69,90 (regra da loja desde 08/12/2026), até PARC_MAX vezes (10x a partir de R$ 699)
 const PARC_MAX = 10, PARC_MIN = 69.9;
 const parc = v => { const n = Math.min(PARC_MAX, Math.floor((v + 0.001) / PARC_MIN)); return n >= 2 ? `ou ${n}x de ${brl(Math.round(v / n * 100) / 100)} sem juros` : ""; };
-// Pix: 10% de desconto à vista, mostrado só nos produtos sem desconto (pedido do Leonardo, 18/12/2026)
+// Pix: 10% de desconto à vista em todos os produtos, inclusive os em promoção (pedido do Leonardo, 18/12/2026)
 const PIX_PCT = 10;
 const pixV = v => Math.round(v * (100 - PIX_PCT)) / 100;
 const parcC = v => { const n = Math.min(PARC_MAX, Math.floor((v + 0.001) / PARC_MIN)); return n >= 2 ? `ou ${brl(v)} em até ${n}x de ${brl(Math.round(v / n * 100) / 100)} sem juros` : `ou ${brl(v)} no cartão`; };
-const precoH = i => i.de
-  ? `<span class="precos"><s class="de">${brl(i.de)}</s><span class="preco">${brl(i.preco)}</span>${parc(i.preco) ? `<span class="parc">${parc(i.preco)}</span>` : ""}</span>`
-  : `<span class="precos"><span class="pixl"><span class="preco">${brl(pixV(i.preco))}</span><b>no Pix</b></span><span class="parc parcc">${parcC(i.preco)}</span></span>`;
+const precoH = i => `<span class="precos">${i.de ? `<s class="de">${brl(i.de)}</s>` : ""}<span class="pixl"><span class="preco">${brl(pixV(i.preco))}</span><b>no Pix</b></span><span class="parc parcc">${parcC(i.preco)}</span></span>`;
 // selo "Novidade": 30 dias a partir da entrada do produto no site (ent); some sozinho depois. Cargas iniciais (até 27/10/2026) não contam.
 // fotos no fundo #F8F7F2 (tênis e, desde 28/11, roupas); as da lista ainda têm fundo branco
 const FOTO_BRANCA = new Set(["fotos/FN3307-229.jpg","fotos/FN3355-010.jpg"]);
