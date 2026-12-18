@@ -27,7 +27,8 @@ if os.path.exists(EAN_F):
 
 CATG = {'Tênis': 'Apparel & Accessories > Shoes', 'Meias': 'Apparel & Accessories > Clothing > Underwear & Socks > Socks',
         'Bonés': 'Apparel & Accessories > Clothing Accessories > Hats', 'Bolsas': 'Apparel & Accessories > Handbags, Wallets & Cases',
-        'Bolas': 'Sporting Goods > Athletics > Tennis > Tennis Balls'}
+        'Bolas': 'Sporting Goods > Athletics > Tennis > Tennis Balls',
+        'Cuecas': 'Apparel & Accessories > Clothing > Underwear & Socks > Underwear'}
 ROUPA = {'Camisetas', 'Bermudas', 'Tops', 'Regatas', 'Calças', 'Saias', 'Moletons', 'Jaquetas'}
 def categoria(i):
     if i['grupo'] in CATG: return CATG[i['grupo']]
