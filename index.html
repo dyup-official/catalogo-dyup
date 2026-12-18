@@ -155,7 +155,7 @@ main .wrap{padding-block:20px 48px}
 .foto.tem .ref{color:#6b7178}
 .foto .ref{position:relative;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#9aa1a8}
 .foto .off{z-index:1;position:absolute;left:14px;bottom:14px;font:700 12px/1 var(--mono);letter-spacing:.06em;background:var(--volt);color:var(--carbono);padding:5px 7px;border-radius:3px}
-.precos{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}.pixl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pixl b{font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}.precos .parc.parcc{text-transform:none;font-size:11.5px;letter-spacing:0;line-height:1.35}.parc{font:500 12px/1.2 var(--mono);letter-spacing:.04em;color:var(--muted);text-transform:uppercase}.de{font:500 12px/1 var(--mono);color:var(--muted);text-decoration:line-through}
+.precos{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}.pixl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pixl b{font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}.precos .parc.parcc{text-transform:none;font-size:11.5px;letter-spacing:0;line-height:1.35}.parc{font:500 12px/1.2 var(--mono);letter-spacing:.04em;color:var(--muted);text-transform:uppercase}.de{font:500 12px/1 var(--mono);color:var(--muted);text-decoration:line-through}.de.vaz{display:none}.card .de.vaz{display:block;visibility:hidden}.card .parc.parcc{min-height:2.7em}.card .rodape{flex-direction:column;align-items:stretch;gap:10px}.card .rodape .add{width:100%}
 .foto .novo{z-index:1;position:absolute;right:14px;top:14px;font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:var(--carbono);color:var(--volt);padding:4px 6px;border-radius:3px}
 .foto .cat{z-index:1;position:absolute;left:14px;top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--volt)}
 .info{padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -170,7 +170,7 @@ h2{font-size:20px;line-height:1.15;letter-spacing:-.015em;margin:2px 0 0;text-wr
 .tams{display:flex;flex-wrap:wrap;gap:5px}
 .tams span{font:500 12.5px/1 var(--mono);font-variant-numeric:tabular-nums;padding:7px 8px;border-radius:4px;background:var(--chip)}
 .tams span.on{background:var(--chip-on);color:var(--chip-on-fg)}
-.rodape{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px}
+.rodape{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding-top:4px}
 .preco{font:500 15px/1 var(--mono);letter-spacing:.04em;background:var(--volt);color:var(--carbono);padding:8px 10px;border-radius:3px;font-variant-numeric:tabular-nums}
 .pares{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
 .vazio{padding:48px 0;text-align:center;color:var(--muted);font-family:var(--mono);font-size:13px}
@@ -437,7 +437,7 @@ const parc = v => { const n = Math.min(PARC_MAX, Math.floor((v + 0.001) / PARC_M
 const PIX_PCT = 10;
 const pixV = v => Math.round(v * (100 - PIX_PCT)) / 100;
 const parcC = v => { const n = Math.min(PARC_MAX, Math.floor((v + 0.001) / PARC_MIN)); return n >= 2 ? `ou ${brl(v)} em até ${n}x de ${brl(Math.round(v / n * 100) / 100)} sem juros` : `ou ${brl(v)} no cartão`; };
-const precoH = i => `<span class="precos">${i.de ? `<s class="de">${brl(i.de)}</s>` : ""}<span class="pixl"><span class="preco">${brl(pixV(i.preco))}</span><b>no Pix</b></span><span class="parc parcc">${parcC(i.preco)}</span></span>`;
+const precoH = i => `<span class="precos">${i.de ? `<s class="de">${brl(i.de)}</s>` : `<s class="de vaz" aria-hidden="true">&nbsp;</s>`}<span class="pixl"><span class="preco">${brl(pixV(i.preco))}</span><b>no Pix</b></span><span class="parc parcc">${parcC(i.preco)}</span></span>`;
 // selo "Novidade": 30 dias a partir da entrada do produto no site (ent); some sozinho depois. Cargas iniciais (até 27/10/2026) não contam.
 // fotos no fundo #F8F7F2 (tênis e, desde 28/11, roupas); as da lista ainda têm fundo branco
 const FOTO_BRANCA = new Set(["fotos/FN3307-229.jpg","fotos/FN3355-010.jpg"]);
@@ -552,7 +552,7 @@ function render(){
           <div class="tams" data-id="${i.id}">${i.tam.map(t=>`<button type="button" data-t="${t}" aria-pressed="${sel[i.id]===t}" class="${t===st.tam?"on":""}">${t}</button>`).join("")}</div>
         </div>
         <div class="rodape">${precoH(i)}<button class="add" type="button" data-id="${i.id}" ${sel[i.id]?"":"disabled"}>Adicionar</button></div>
-        ${sel[i.id]?"":`<div class="dica">Escolha o tamanho para adicionar</div>`}
+        <div class="dica"${sel[i.id]?' style="visibility:hidden"':""}>Escolha o tamanho para adicionar</div>
       </div>
     </article>`).join("") : `<div class="vazio">Nenhum produto com esses filtros.</div>`;
 }
