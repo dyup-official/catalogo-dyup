@@ -16,9 +16,14 @@ def main(ent, sai, sess):
     # cor do fundo: faixas do topo, dos dois lados (canto pode ter roupa ou braço)
     c = np.concatenate([o[:60, :60].reshape(-1, 3), o[:60, -60:].reshape(-1, 3)])
     fundo = np.median(c, 0)
+    if fundo.min() < 215:  # foto de detalhe: o topo e tecido ou pele; mede o fundo nos tons claros e neutros
+        p = o.reshape(-1, 3); p = p[(p.min(1) > 222) & (p.max(1) - p.min(1) < 8)]
+        if len(p) < 5000: print('ATENCAO', ent, 'fundo claro nao encontrado'); return
+        fundo = np.median(p, 0)
     a = np.array(remove(im, session=sess))[..., 3:4] / 255.
-    sombra = np.clip(o.mean(2, keepdims=True) / fundo.mean(), 0, 1)
-    sombra = np.where(sombra > .985, 1, sombra)
+    sombra = np.clip(o / fundo, 0, 1)  # por canal: se o recorte falhar na pele, a cor continua certa
+    t = np.clip((sombra.min(2, keepdims=True) - .88) / .06, 0, 1)  # fundo degradê vira liso sem degrau; sombra forte fica
+    sombra = sombra * (1 - t) + t
     fin = o * a + BP * sombra * (1 - a)
     Image.fromarray(fin.clip(0, 255).astype('uint8')).save(sai, quality=92)
     print('ok', sai, 'fundo', fundo.round())
